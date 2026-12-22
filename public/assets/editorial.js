@@ -761,41 +761,61 @@
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && open) set(null); });
   });
 
-  // On the side (list): pointing at an interest brings its picture and wash forward; choosing it
-  // opens its world below.
+  // On the side: pointing at an interest brings its picture forward on the left; choosing it
+  // opens its world under its own name. Another open world closes at once, and the page is
+  // held still so the name you chose stays exactly where it was under your pointer.
   document.querySelectorAll("[data-offmenu]").forEach((sec) => {
     const btns = [...sec.querySelectorAll(".ed-om__b")];
     const shots = [...sec.querySelectorAll(".ed-om__shot")];
     const washes = [...sec.querySelectorAll(".ed-om__wash")];
     const panels = [...sec.querySelectorAll(".ed-dp")];
-    let hot = 0, open = null;
+    let hot = 0, open = null, quiet = 0;
     const show = (i) => {
-      if (i === hot) return;
+      if (i < 0 || i === hot) return;
       shots.forEach((s, k) => { s.classList.toggle("was-on", k === hot); s.classList.toggle("is-on", k === i); });
       washes.forEach((w, k) => w.classList.toggle("is-on", k === i));
       btns.forEach((b, k) => b.classList.toggle("is-hot", k === i));
       hot = i;
     };
-    const set = (key) => {
-      open = key && key !== open ? key : null;
+    const shut = (p, snap) => {
+      if (snap) p.classList.add("is-snap");
+      p.classList.remove("is-open");
+      p.inert = true;
+      if (snap) { void p.offsetHeight; p.classList.remove("is-snap"); }
+    };
+    const set = (key, { from } = {}) => {
+      const next = key && key !== open ? key : null;
+      const btn = btns.find((b) => b.dataset.interest === (next || open));
+      const before = btn ? btn.getBoundingClientRect().top : 0;
+      panels.forEach((p) => { if (p.dataset.for !== next && p.classList.contains("is-open")) shut(p, !!next); });
+      if (next && btn) {
+        const drift = btn.getBoundingClientRect().top - before;
+        if (Math.abs(drift) > 1) scrollTo({ top: scrollY + drift, behavior: "instant" });
+      }
+      const p = panels.find((x) => x.dataset.for === next);
+      if (p) { p.inert = false; p.classList.add("is-open"); }
+      open = next;
       btns.forEach((b) => b.setAttribute("aria-expanded", String(b.dataset.interest === open)));
-      panels.forEach((p) => (p.hidden = p.dataset.for !== open));
-      if (open) {
-        track("side_open", open);
-        // keep the name you chose in view, with its world opening beneath it
-        const b = btns.find((x) => x.dataset.interest === open), r = b && b.getBoundingClientRect();
-        if (r && (r.top < 70 || r.top > innerHeight * 0.45)) scrollBy({ top: r.top - 110, behavior: still ? "auto" : "smooth" });
+      quiet = performance.now() + 700;
+      if (open) { track("side_open", open); show(btns.indexOf(btn)); }
+      // closed from the foot of a long world: bring its name back into view
+      if (!next && from === "close" && btn) {
+        const top = btn.getBoundingClientRect().top;
+        if (top < 80) scrollTo({ top: scrollY + top - 110, behavior: still ? "auto" : "smooth" });
       }
     };
     btns.forEach((b, i) => {
-      b.addEventListener("pointerenter", () => { if (fine) show(i); });
+      b.addEventListener("pointerenter", () => { if (fine && performance.now() > quiet) show(i); });
       b.addEventListener("focus", () => show(i));
-      b.addEventListener("click", () => { show(i); set(b.dataset.interest); });
+      b.addEventListener("click", () => set(b.dataset.interest));
     });
     sec.querySelector(".ed-om__list").addEventListener("pointerleave", () => {
       if (open) show(btns.findIndex((b) => b.dataset.interest === open));
     });
-    sec.querySelectorAll(".ed-dp__close").forEach((b) => b.addEventListener("click", () => { const k = open; set(null); const ob = btns.find((x) => x.dataset.interest === k); if (ob) ob.focus(); }));
+    sec.querySelectorAll(".ed-dp__close").forEach((c) => c.addEventListener("click", () => {
+      const k = open; set(null, { from: "close" });
+      const ob = btns.find((x) => x.dataset.interest === k); if (ob) ob.focus({ preventScroll: true });
+    }));
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && open) set(null); });
   });
 

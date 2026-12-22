@@ -253,7 +253,7 @@ export default {
         // Unsplash: Maryam Tello (football), Khanh Do (table tennis), Emanuel Ekström (Formula 1).
         items: [
           {"title": "Football", "image": "https://images.unsplash.com/photo-1781152791873-ced9456b14ac?w=1600&q=85&auto=format&fit=crop", "alt": "Football under stadium lights"},
-          {"title": "Table tennis", "image": "https://images.unsplash.com/photo-1758798480119-409a9e9925ad?w=1600&q=85&auto=format&fit=crop", "alt": "Two people playing table tennis outdoors"},
+          {"title": "Table tennis", "image": "/assets/side/sport-tabletennis-1280.jpg", "alt": "Bolutife playing table tennis in a garden"},
           {"title": "Car racing", "image": "https://images.unsplash.com/photo-1762857362511-86142780dc43?w=1600&q=85&auto=format&fit=crop", "alt": "A red Formula 1 car"},
         ],
       },
