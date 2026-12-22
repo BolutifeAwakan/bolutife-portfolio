@@ -827,4 +827,44 @@
       row.style.setProperty("--x", `${Math.round(e.clientX - r.left)}px`);
     });
   });
+
+  // Films: the letterboard lights the poster of whichever title you point at or choose.
+  document.querySelectorAll("[data-board]").forEach((b) => {
+    const rows = [...b.querySelectorAll(".ed-board__r")], ps = [...b.querySelectorAll(".ed-board__p")];
+    const on = (i) => {
+      rows.forEach((r, k) => { r.classList.toggle("is-on", k === i); r.setAttribute("aria-pressed", String(k === i)); });
+      ps.forEach((p, k) => p.classList.toggle("is-on", k === i));
+    };
+    rows.forEach((r, i) => {
+      r.addEventListener("pointerenter", () => { if (fine) on(i); });
+      r.addEventListener("focus", () => on(i));
+      r.addEventListener("click", () => on(i));
+    });
+  });
+
+  // Books: size the shelf so it holds every spine plus one book turned to face you, never
+  // spilling past its column.
+  const fitShelves = () => document.querySelectorAll(".ed-side--duo .ed-shelf").forEach((sh) => {
+    const box = sh.closest(".ed-dp__world") || sh.parentElement;
+    const avail = box.clientWidth;
+    if (!avail) return;
+    const books = [...sh.querySelectorAll(".ed-book")];
+    let w = 0, extra = 0;
+    books.forEach((bk) => {
+      const sw = parseFloat(bk.style.getPropertyValue("--w")) || 32, h = parseFloat(bk.style.getPropertyValue("--h")) || 196;
+      const ar = parseFloat(bk.style.getPropertyValue("--ar")) || 0.78;
+      w += sw + 1; extra = Math.max(extra, h * ar - sw);
+    });
+    sh.style.zoom = String(Math.max(0.6, Math.min(1.3, (avail - 4) / (w + extra))));
+  });
+  fitShelves();
+  addEventListener("resize", fitShelves);
+  document.querySelectorAll("[data-offmenu] .ed-om__b").forEach((b) => b.addEventListener("click", () => requestAnimationFrame(fitShelves)));
+
+  // Books: each cover turns out at its own true proportions, so the cover is exactly as tall
+  // as its spine and no wider than the book it belongs to.
+  document.querySelectorAll(".ed-book__cover img").forEach((img) => {
+    const set = () => { if (img.naturalWidth) { img.closest(".ed-book").style.setProperty("--ar", (img.naturalWidth / img.naturalHeight).toFixed(3)); fitShelves(); } };
+    if (img.complete) set(); else img.addEventListener("load", set, { once: true });
+  });
 })();
