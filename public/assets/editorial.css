@@ -1818,3 +1818,7 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .sp--the-making-of-a-manager .sp__futura { font-size: 7.4px; letter-spacing: 0.09em; }
 .sp--the-making-of-a-manager .sp__by { font-size: 6.4px; }
 .sp__mark--box { margin-bottom: 3px; }
+/* off duty: no grey wash; the section keeps the page's own black, the picture carries the colour */
+.ed-side--duo .ed-om__bg { display: none; }
+.ed-side--duo { background: var(--night); }
+.sp--start-with-why { --sp-bg: #9c3525; }
