@@ -741,7 +741,7 @@
   // On the side: choose an object on the ledge to open its world in the drawer below.
   document.querySelectorAll("[data-ledge]").forEach((sec) => {
     const btns = [...sec.querySelectorAll(".ed-obj__b")];
-    const panels = [...sec.querySelectorAll(".ed-drawer .ed-dp")];
+    const panels = [...sec.querySelectorAll(".ed-dp")];
     const drawer = sec.querySelector(".ed-drawer");
     let open = null;
     const set = (key) => {
@@ -767,7 +767,7 @@
     const btns = [...sec.querySelectorAll(".ed-om__b")];
     const shots = [...sec.querySelectorAll(".ed-om__shot")];
     const washes = [...sec.querySelectorAll(".ed-om__wash")];
-    const panels = [...sec.querySelectorAll(".ed-drawer .ed-dp")];
+    const panels = [...sec.querySelectorAll(".ed-dp")];
     let hot = 0, open = null;
     const show = (i) => {
       if (i === hot) return;
@@ -782,8 +782,9 @@
       panels.forEach((p) => (p.hidden = p.dataset.for !== open));
       if (open) {
         track("side_open", open);
-        const p = panels.find((x) => !x.hidden), r = p && p.getBoundingClientRect();
-        if (r && r.top > innerHeight * 0.75) scrollBy({ top: r.top - innerHeight * 0.3, behavior: still ? "auto" : "smooth" });
+        // keep the name you chose in view, with its world opening beneath it
+        const b = btns.find((x) => x.dataset.interest === open), r = b && b.getBoundingClientRect();
+        if (r && (r.top < 70 || r.top > innerHeight * 0.45)) scrollBy({ top: r.top - 110, behavior: still ? "auto" : "smooth" });
       }
     };
     btns.forEach((b, i) => {
@@ -796,5 +797,14 @@
     });
     sec.querySelectorAll(".ed-dp__close").forEach((b) => b.addEventListener("click", () => { const k = open; set(null); const ob = btns.find((x) => x.dataset.interest === k); if (ob) ob.focus(); }));
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && open) set(null); });
+  });
+
+  // What I do: the picture for a discipline follows the pointer along its row.
+  document.querySelectorAll("[data-do] .ed-do__i").forEach((row) => {
+    row.addEventListener("pointermove", (e) => {
+      if (!fine) return;
+      const r = row.getBoundingClientRect();
+      row.style.setProperty("--x", `${Math.round(e.clientX - r.left)}px`);
+    });
   });
 })();

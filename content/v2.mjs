@@ -16,7 +16,7 @@ export default {
   // Homepage introduction (content revision, October 2026).
   intro: [
     "I started out as a self-taught graphic designer. Over a decade later, I've built brands, led creative teams, and started ventures of my own.",
-    "I still care deeply about the craft. I'm just as interested in the people, decisions, and systems that make the work matter.",
+    "I still care deeply about design as a craft, but I'm just as interested in the people, decisions, and systems that make design more successful.",
   ],
 
   // Homepage summaries for the selected projects, keyed by slug.
