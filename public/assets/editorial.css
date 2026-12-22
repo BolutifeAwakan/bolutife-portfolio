@@ -1857,3 +1857,15 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .ed-foot__nav li:last-child, .ed-foot__social li:last-child { margin-bottom: 0; }
 .ed-foot__meta p { margin: 0; line-height: 1.4; }
 .ed-foot__grid { align-items: last baseline; }
+/* footer bottom row: page and social links together on the left, sign-up under the email, copyright right */
+.ed-foot__links { display: flex; align-items: flex-start; gap: 6px clamp(32px, 3.4vw, 56px); grid-column: 1; }
+.ed-foot__nav, .ed-foot__social { grid-column: auto; }
+.ed-foot__news { grid-column: 2; justify-self: start; width: 100%; max-width: 380px; }
+.ed-foot__news .ed-foot__k { margin-bottom: 6px; }
+.ed-foot__meta { grid-column: 3; }
+.ed-foot__grid { align-items: end; }
+@media (max-width: 900px) {
+  .ed-foot__grid { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
+  .ed-foot__links, .ed-foot__news, .ed-foot__meta { grid-column: 1; }
+  .ed-foot__nav { grid-template-columns: repeat(2, auto); }
+}
