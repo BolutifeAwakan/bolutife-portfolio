@@ -834,6 +834,11 @@
     const on = (i) => {
       rows.forEach((r, k) => { r.classList.toggle("is-on", k === i); r.setAttribute("aria-pressed", String(k === i)); });
       ps.forEach((p, k) => p.classList.toggle("is-on", k === i));
+      // on wide screens the big picture on the left is the poster case
+      const sec = b.closest("[data-offmenu]"), shot = sec && sec.querySelector(".ed-om__shot.is-on img");
+      if (shot && rows[i].dataset.poster && shot.getAttribute("src") !== rows[i].dataset.poster) {
+        shot.removeAttribute("srcset"); shot.src = rows[i].dataset.poster;
+      }
     };
     rows.forEach((r, i) => {
       r.addEventListener("pointerenter", () => { if (fine) on(i); });
