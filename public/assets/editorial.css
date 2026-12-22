@@ -1906,3 +1906,8 @@ h1, h2, h3, h4 { text-wrap: balance; }
   .ed-side--duo .ed-board { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
   .ed-side--duo .ed-board__case { display: none; }
 }
+/* footer bottom row: sign-up left, page and social links in the middle (under the email), copyright right */
+.ed-foot__news { grid-column: 1; grid-row: 1; }
+.ed-foot__links { grid-column: 2; grid-row: 1; }
+.ed-foot__meta { grid-column: 3; grid-row: 1; }
+@media (max-width: 900px) { .ed-foot__news, .ed-foot__links, .ed-foot__meta { grid-column: 1; grid-row: auto; } }
