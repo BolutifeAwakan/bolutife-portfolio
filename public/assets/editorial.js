@@ -872,4 +872,22 @@
     const set = () => { if (img.naturalWidth) { img.closest(".ed-book").style.setProperty("--ar", (img.naturalWidth / img.naturalHeight).toFixed(3)); fitShelves(); } };
     if (img.complete) set(); else img.addEventListener("load", set, { once: true });
   });
+
+  // Fashion: choosing a look on the contact sheet brings it up large.
+  document.querySelectorAll("[data-looks]").forEach((lk) => {
+    const bs = [...lk.querySelectorAll(".ed-looks__b")], main = lk.querySelector(".ed-looks__main");
+    const sec = lk.closest("[data-offmenu]");
+    const on = (b) => {
+      bs.forEach((x) => { x.classList.toggle("is-on", x === b); x.setAttribute("aria-pressed", String(x === b)); });
+      const html = b.querySelector("template").innerHTML;
+      if (main) main.innerHTML = html;
+      const pic = sec && sec.querySelector(".ed-om__shot.is-on .ed-om__pic");
+      if (pic && getComputedStyle(sec.querySelector(".ed-om__stage")).display !== "none") pic.innerHTML = html;
+    };
+    bs.forEach((b) => {
+      b.addEventListener("pointerenter", () => { if (fine) on(b); });
+      b.addEventListener("focus", () => on(b));
+      b.addEventListener("click", () => on(b));
+    });
+  });
 })();

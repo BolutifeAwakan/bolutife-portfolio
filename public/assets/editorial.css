@@ -1906,8 +1906,85 @@ h1, h2, h3, h4 { text-wrap: balance; }
   .ed-side--duo .ed-board { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
   .ed-side--duo .ed-board__case { display: none; }
 }
-/* footer bottom row: sign-up left, page and social links in the middle (under the email), copyright right */
-.ed-foot__news { grid-column: 1; grid-row: 1; }
-.ed-foot__links { grid-column: 2; grid-row: 1; }
-.ed-foot__meta { grid-column: 3; grid-row: 1; }
-@media (max-width: 900px) { .ed-foot__news, .ed-foot__links, .ed-foot__meta { grid-column: 1; grid-row: auto; } }
+
+/* ---------- Fashion: a lookbook contact sheet, every look in the same frame ---------- */
+.ed-looks__main { display: none; margin: 0 0 14px; aspect-ratio: 4 / 5; overflow: hidden; background: var(--panel); }
+.ed-looks__main picture, .ed-looks__main img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ed-looks__sheet { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 0.9vw, 14px) clamp(8px, 0.9vw, 14px); }
+.ed-looks__b { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+.ed-looks__f { display: block; aspect-ratio: 3 / 4; overflow: hidden; background: var(--panel); outline: 1px solid transparent; outline-offset: 3px; transition: outline-color 0.25s ease; }
+.ed-looks__f picture, .ed-looks__f img { display: block; width: 100%; height: 100%; object-fit: cover; filter: grayscale(0.85) brightness(0.8); transition: filter 0.35s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.1, 1); }
+.ed-looks__n { display: block; margin-top: 8px; font: 600 var(--t-meta)/1 var(--display); letter-spacing: 0.06em; color: var(--ash); transition: color 0.25s ease; }
+.ed-looks__b.is-on .ed-looks__f, .ed-looks__b:hover .ed-looks__f { outline-color: var(--gold); }
+.ed-looks__b.is-on .ed-looks__f img, .ed-looks__b:hover .ed-looks__f img { filter: none; }
+.ed-looks__b.is-on .ed-looks__n { color: var(--gold); }
+.ed-looks__b:focus-visible { outline: none; }
+.ed-looks__b:focus-visible .ed-looks__f { outline: 2px solid var(--gold); }
+@media (max-width: 800px) {
+  .ed-looks__main { display: block; }
+  .ed-looks__sheet { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ed-looks__f img { filter: none; }
+}
+
+/* fashion thumbs: full colour, the unchosen ones simply quieter */
+.ed-looks__f picture, .ed-looks__f img { filter: none; }
+.ed-looks__f { opacity: 0.6; transition: opacity 0.3s ease, outline-color 0.25s ease; }
+.ed-looks__b.is-on .ed-looks__f, .ed-looks__b:hover .ed-looks__f { opacity: 1; }
+@media (max-width: 800px) { .ed-looks__f { opacity: 1; } }
+
+/* ---------- Bookshelf, photographic: a lit alcove, a real wooden shelf, books with body ---------- */
+.ed-side--duo .ed-shelves { position: relative; display: block; padding: 34px 26px 0; border-radius: 2px;
+  background:
+    radial-gradient(120% 70% at 30% -10%, rgba(255, 222, 170, 0.16), transparent 62%),
+    linear-gradient(180deg, #1b1916 0%, #121110 70%, #0c0b0a 100%);
+  box-shadow: inset 0 18px 30px -18px rgba(0, 0, 0, 0.9), inset 14px 0 24px -16px rgba(0, 0, 0, 0.8), inset -14px 0 24px -16px rgba(0, 0, 0, 0.8); }
+.ed-side--duo .ed-shelf { position: relative; gap: 0; padding: 0 6px; border-bottom: 0; box-shadow: none; }
+/* the shelf: a top surface the books stand on, and the planed front edge */
+.ed-side--duo .ed-shelf::before { content: ""; position: absolute; z-index: 0; left: -26px; right: -26px; bottom: -9px; height: 9px;
+  background: linear-gradient(180deg, #4b3624 0%, #6b4d33 55%, #57402b 100%);
+  box-shadow: inset 0 3px 4px -2px rgba(0, 0, 0, 0.55); }
+.ed-side--duo .ed-shelf::after { content: ""; position: absolute; z-index: 0; left: -26px; right: -26px; bottom: -31px; height: 22px;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.06) 0 2px, transparent 2px 9px, rgba(255, 255, 255, 0.03) 9px 10px, transparent 10px 23px),
+    linear-gradient(180deg, #8a6544 0%, #6f4f34 12%, #5a3f29 60%, #3f2b1c 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 230, 190, 0.35), 0 18px 26px -10px rgba(0, 0, 0, 0.85); }
+.ed-side--duo .ed-book { z-index: 1; margin-right: 1px; }
+/* each book casts a soft shadow on the back of the alcove and sits on the shelf */
+.ed-side--duo .ed-book__3d { filter: drop-shadow(5px 0 6px rgba(0, 0, 0, 0.55)); }
+.ed-side--duo .ed-book::after { content: ""; position: absolute; left: -2px; right: -2px; bottom: -3px; height: 6px; border-radius: 50%; background: rgba(0, 0, 0, 0.55); filter: blur(2px); z-index: -1; }
+.ed-side--duo .ed-book:hover::after, .ed-side--duo .ed-book:focus-within::after { left: 0; right: -6px; }
+/* spines with body: round-backed light, cloth/paper grain, headbands, worn top edge */
+.ed-book__spine.sp { border-radius: 3px 3px 1px 1px; }
+.ed-book__spine.sp::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.12) 7%, rgba(255, 255, 255, 0.16) 20%, rgba(255, 255, 255, 0.07) 34%, rgba(255, 255, 255, 0) 52%, rgba(0, 0, 0, 0.1) 78%, rgba(0, 0, 0, 0.42) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0, rgba(255, 255, 255, 0) 2px, rgba(0, 0, 0, 0) 85%, rgba(0, 0, 0, 0.22) 100%);
+  border-radius: inherit; }
+.ed-book__spine.sp::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2; opacity: 0.32; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+.ed-book__spine.sp > * { position: relative; z-index: 1; }
+/* hardcovers: the hinge shows as two faint lines near head and tail */
+.sp--the-creative-act, .sp--becoming, .sp--shoe-dog, .sp--good-strategy-bad-strategy, .sp--the-making-of-a-manager, .sp--uplifting-design {
+  box-shadow: inset 0 7px 0 -6px rgba(255, 255, 255, 0.18), inset 0 -7px 0 -6px rgba(0, 0, 0, 0.35), inset 2px 0 3px rgba(0, 0, 0, 0.22), inset -2px 0 3px rgba(0, 0, 0, 0.18) !important; }
+/* the cover turns out lit from the same side, with a little thickness */
+.ed-side--duo .ed-book__cover { box-shadow: 10px 14px 24px rgba(0, 0, 0, 0.65), inset -1px 0 0 rgba(255, 255, 255, 0.12); }
+.ed-side--duo .ed-book__cover::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(0, 0, 0, 0.35), rgba(255, 255, 255, 0.08) 4%, rgba(255, 255, 255, 0) 12%, rgba(0, 0, 0, 0) 85%, rgba(0, 0, 0, 0.18)); }
+.ed-side--duo .ed-book .ed-book__cap { top: calc(100% + 42px); }
+.ed-side--duo .ed-dp--shelf .ed-dp__fine, .ed-side--duo .ed-shelves + .ed-dp__fine { margin-top: 48px; }
+/* the shelf runs the full width of the alcove */
+.ed-side--duo .ed-shelf::before, .ed-side--duo .ed-shelf::after { content: none; }
+.ed-side--duo .ed-shelves { margin-bottom: 31px; }
+.ed-side--duo .ed-shelves::before { content: ""; position: absolute; left: 0; right: 0; bottom: -9px; height: 9px;
+  background: linear-gradient(180deg, #4b3624 0%, #6b4d33 55%, #57402b 100%); box-shadow: inset 0 3px 4px -2px rgba(0, 0, 0, 0.55); }
+.ed-side--duo .ed-shelves::after { content: ""; position: absolute; left: -8px; right: -8px; bottom: -31px; height: 22px;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.06) 0 2px, transparent 2px 9px, rgba(255, 255, 255, 0.03) 9px 10px, transparent 10px 23px),
+    linear-gradient(180deg, #8a6544 0%, #6f4f34 12%, #5a3f29 60%, #3f2b1c 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 230, 190, 0.35), 0 18px 26px -10px rgba(0, 0, 0, 0.85); border-radius: 1px; }
+.ed-side--duo .ed-shelves + .ed-dp__fine { position: relative; margin-top: 22px; }
+.ed-side--duo .ed-book .ed-book__cap { top: calc(100% + 40px); }
+.ed-side--duo .ed-book__cap b { font-size: 17px; }
+.ed-side--duo .ed-book__cap { font-size: 14px; }
+.ed-side--duo .ed-shelves + .ed-dp__fine { transition: opacity 0.25s ease; }
+.ed-side--duo .ed-shelves:has(.ed-book:hover, .ed-book:focus-within) + .ed-dp__fine { opacity: 0; }
+.ed-side--duo .ed-dp--shelf .ed-dp__close { margin-top: 44px; }
