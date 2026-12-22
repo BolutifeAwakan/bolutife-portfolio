@@ -1693,3 +1693,128 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .ed-side--duo .ed-dp__close { margin: 28px 0 clamp(36px, 3.4vw, 52px); }
 .ed-side--duo .ed-om__shot, .ed-side--duo .ed-om__pic { transition-duration: 0.5s; }
 @media (prefers-reduced-motion: reduce) { .ed-side--duo .ed-dp, .ed-side--duo .ed-dp__in { transition: none; } }
+
+/* ---------- Book spines, set like the printed books ---------- */
+@font-face { font-family: "Sp Fraunces"; src: url(/assets/fonts/fraunces-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Sp Mont"; src: url(/assets/fonts/montserrat-latin-300-normal.woff2) format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Sp Mont"; src: url(/assets/fonts/montserrat-latin-800-normal.woff2) format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Sp Marker"; src: url(/assets/fonts/permanent-marker-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Sp Din"; src: url(/assets/fonts/barlow-condensed-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Sp Futura"; src: url(/assets/fonts/jost-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Sp Kleon"; src: url(/assets/fonts/covered-by-your-grace-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+
+.ed-shelf { min-height: 222px; gap: 1px; }
+.ed-book, .ed-book:nth-child(n) { height: var(--h, 196px); }
+.ed-book__spine.sp { justify-content: flex-start; gap: 7px; padding: 12px 0 9px; background: var(--sp-bg, #333); color: var(--sp-ink, #fff); border-radius: 1px; box-shadow: inset 2px 0 3px rgba(0, 0, 0, 0.22), inset -2px 0 3px rgba(0, 0, 0, 0.18); }
+.ed-book__spine.sp::before, .ed-book__spine.sp::after { content: none; }
+.sp__v { writing-mode: vertical-rl; white-space: nowrap; line-height: 1; text-transform: uppercase; }
+.sp__h { text-align: center; line-height: 1.04; }
+.sp__by { margin-top: auto; }
+.sp__mark { flex: none; margin-top: auto; }
+.ed-book.is-now .ed-book__3d::after { content: ""; position: absolute; top: -9px; left: 58%; width: 5px; height: 22px; background: var(--gold); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%); }
+
+/* The Creative Act (grey linen, title set across in a soft serif, the circle, the publisher's bars) */
+.sp--the-creative-act { --sp-bg: #c9c8c1; --sp-ink: #161616; background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.14) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0 1px, transparent 1px 3px) !important; padding-top: 56px !important; }
+.sp--the-creative-act .sp__serif { font: 700 7.2px/1.02 "Sp Fraunces", Georgia, serif; letter-spacing: -0.01em; }
+.sp__dot { flex: none; width: 11px; height: 11px; border: 1px solid currentColor; border-radius: 50%; background: radial-gradient(circle, currentColor 0 1.3px, transparent 1.6px); }
+.sp__mark--bars { width: 9px; height: 12px; background: linear-gradient(90deg, currentColor 0 38%, transparent 38% 62%, currentColor 62%); clip-path: polygon(0 0, 100% 0, 100% 100%, 62% 100%, 50% 80%, 38% 100%, 0 100%); }
+
+/* Uplifting Design (black, bold geometric, the D turned round) */
+.sp--uplifting-design { --sp-bg: #121212; --sp-ink: #fff; padding-top: 14px !important; }
+.sp__geo { font: 800 10.4px/1 "Sp Mont", Arial, sans-serif; letter-spacing: 0.04em; }
+.sp__flip { display: inline-block; transform: scaleY(-1); }
+.sp--uplifting-design .sp__by { font: 800 5.6px/1 "Sp Mont", Arial, sans-serif; letter-spacing: 0.1em; }
+
+/* Worth the Work (her own: violet, the orange script "the") */
+.sp--worth-the-work { --sp-bg: #5b5cf3; --sp-ink: #fff; }
+.sp__wtw { font: 500 8.6px/1 "Sp Futura", var(--display); letter-spacing: 0.14em; }
+.sp__wtw i { font: 400 13px/1 var(--sign); color: #f6a05a; text-transform: none; letter-spacing: 0; }
+.sp--worth-the-work .sp__by { font: 500 5.6px/1 "Sp Futura", var(--display); letter-spacing: 0.12em; }
+
+/* The Culture Map (yellow, black geometric caps, the little map, the publisher's box) */
+.sp--the-culture-map { --sp-bg: #f2db1e; --sp-ink: #141414; }
+.sp--the-culture-map .sp__geo { font-size: 11px; letter-spacing: 0.07em; }
+.sp__map { flex: none; width: 10px; height: 16px; background: radial-gradient(circle at 30% 20%, #2e6b3a 0 1.2px, transparent 1.4px) 0 0 / 4px 4px, radial-gradient(circle at 70% 60%, #3f8a4b 0 1.1px, transparent 1.3px) 0 0 / 5px 5px; opacity: 0.9; }
+.sp--the-culture-map .sp__by { margin-top: 6px; font: 800 6.4px/1 "Sp Mont", Arial, sans-serif; letter-spacing: 0.08em; }
+.sp__mark--box { width: 14px; height: 9px; background: #141414; }
+
+/* Becoming (pale grey, thin spaced capitals, Crown) */
+.sp--becoming { --sp-bg: #ebebe8; --sp-ink: #8a8f94; padding-top: 18px !important; }
+.sp__thin { font: 300 11px/1 "Sp Mont", Arial, sans-serif; letter-spacing: 0.24em; }
+.sp__pub { margin-top: auto; font: 300 4.6px/1 "Sp Mont", Arial, sans-serif; letter-spacing: 0.24em; text-transform: uppercase; }
+
+/* Show Your Work! (yellow, Kleon's hand lettering) */
+.sp--show-your-work { --sp-bg: #f6d33a; --sp-ink: #151515; padding-top: 10px !important; }
+.sp__hand { font: 400 11px/1 "Sp Kleon", var(--sign), cursive; letter-spacing: 0.02em; }
+.sp--show-your-work .sp__by { font-size: 8px; }
+
+/* Radical Candor (white, red marker lettering, condensed author, Pan) */
+.sp--radical-candor { --sp-bg: #f4f3ef; --sp-ink: #151515; padding-top: 14px !important; }
+.sp__marker { font: 400 12.5px/1 "Sp Marker", var(--display); color: #d6402b; letter-spacing: 0.03em; }
+.sp__cond { margin-top: auto; font: 600 11px/1 "Sp Din", var(--display); letter-spacing: 0.04em; }
+.sp--radical-candor .sp__cond { margin-top: 18px; }
+.sp__mark--pan { width: 9px; height: 11px; background: #d6402b; clip-path: polygon(0 0, 100% 15%, 100% 45%, 30% 30%, 30% 55%, 100% 70%, 100% 100%, 0 85%); }
+
+/* Good Strategy Bad Strategy (author in tan on white, the white and black halves, Crown) */
+.sp--good-strategy-bad-strategy { --sp-bg: #f1efea; --sp-ink: #141414; gap: 0 !important; padding: 0 !important; }
+.sp__din { font: 600 11px/1 "Sp Din", var(--display); letter-spacing: 0.03em; text-transform: uppercase; }
+.sp__rum { padding: 9px 0 8px; font-size: 6.2px; color: #9b7652; }
+.sp__gs, .sp__bs { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 8px 0; width: 100%; }
+.sp__bs { background: #151515; color: #f1efea; }
+.sp__mark--crown { width: 9px; height: 7px; background: currentColor; clip-path: polygon(0 100%, 0 25%, 25% 60%, 50% 0, 75% 60%, 100% 25%, 100% 100%); }
+
+/* Shoe Dog (black, gold author, the swoosh, white title, Scribner's lamp) */
+.sp--shoe-dog { --sp-bg: #171717; --sp-ink: #f4f1ea; padding-top: 12px !important; }
+.sp__heavy { font: 800 13.6px/0.95 var(--display); font-stretch: 62%; letter-spacing: 0.01em; }
+.sp__gold { color: #c9a35a; }
+.sp__swoosh { flex: none; width: 15px; height: 6px; transform: rotate(90deg); margin: 6px 0; }
+.sp__mark--lamp { width: 6px; height: 9px; background: #c9a35a; clip-path: polygon(50% 0, 70% 35%, 100% 100%, 0 100%, 30% 35%); }
+
+/* The Making of a Manager (teal, spaced geometric caps, the red paper plane) */
+.sp--the-making-of-a-manager { --sp-bg: #7cc4cb; --sp-ink: #141414; padding-top: 14px !important; }
+.sp__futura { font: 500 9.4px/1 "Sp Futura", var(--display); letter-spacing: 0.14em; }
+.sp__plane { flex: none; width: 13px; height: 8px; transform: rotate(90deg); margin: 4px 0; }
+.sp--the-making-of-a-manager .sp__by { font-size: 8px; }
+
+/* Start With Why (deep red, condensed white caps, small serif author, Penguin) */
+.sp--start-with-why { --sp-bg: #8b1d25; --sp-ink: #fff; padding-top: 12px !important; }
+.sp--start-with-why .sp__heavy { font-size: 13px; }
+.sp__serifsm { margin-top: 10px; font: 400 6.4px/1 Georgia, "Times New Roman", serif; letter-spacing: 0.12em; }
+.sp__mark--penguin { width: 11px; height: 13px; border-radius: 2px; background: radial-gradient(ellipse 30% 36% at 50% 58%, #fff 0 99%, transparent 100%), #f26a21; }
+/* spine fitting */
+.ed-book__spine.sp i { all: unset; }
+.sp__wtw .sp__the { font: 400 12px/1 var(--sign); color: #f6a05a; text-transform: none; letter-spacing: 0; }
+.sp--uplifting-design .sp__geo { font-size: 9.6px; letter-spacing: 0.03em; }
+.sp__flip { display: inline-block; transform: scale(1, -1); transform-origin: 50% 50%; }
+.sp--uplifting-design .sp__by { font-size: 5px; letter-spacing: 0.06em; }
+.sp--the-culture-map .sp__geo { font-size: 10px; letter-spacing: 0.05em; }
+.sp--the-culture-map .sp__by { font-size: 5.6px; letter-spacing: 0.06em; margin-top: 5px; }
+.sp--the-culture-map { gap: 6px !important; }
+.sp__thin { font-size: 9.6px; letter-spacing: 0.17em; }
+.sp__marker { font-size: 11.4px; letter-spacing: 0.02em; }
+.sp--radical-candor .sp__cond { margin-top: 10px; font-size: 10px; }
+.sp__futura { font-size: 8.2px; letter-spacing: 0.1em; }
+.sp--the-making-of-a-manager .sp__by { font-size: 7px; }
+.sp--the-making-of-a-manager { gap: 5px !important; }
+.sp--start-with-why .sp__heavy { font-size: 12.2px; }
+.sp--start-with-why .sp__serifsm { margin-top: 8px; font-size: 5.8px; }
+.sp--start-with-why { gap: 5px !important; padding-top: 10px !important; }
+.sp--uplifting-design .sp__geo { font-size: 9px; }
+.sp--uplifting-design .sp__by { font-size: 4.6px; letter-spacing: 0.05em; }
+.sp--worth-the-work .sp__wtw { font-size: 7.6px; letter-spacing: 0.12em; }
+.sp--worth-the-work .sp__wtw .sp__the { font: 400 12px/1 "Ms Madi", cursive; color: #f6a05a; text-transform: none; letter-spacing: 0; }
+.sp--worth-the-work .sp__by { font-size: 4.8px; letter-spacing: 0.08em; }
+.sp--becoming .sp__thin { font-size: 8.6px; letter-spacing: 0.15em; }
+.sp--radical-candor .sp__marker { font-size: 10.6px; }
+.sp--radical-candor .sp__cond { font-size: 9px; margin-top: 8px; }
+.sp--the-culture-map .sp__geo { font-size: 9.4px; }
+.sp--becoming .sp__thin { font-size: 7.8px; letter-spacing: 0.13em; }
+.sp--becoming { padding-top: 14px !important; }
+.ed-shelf .ed-book, .ed-shelf .ed-book:nth-child(n) { height: var(--h, 196px); }
+.ed-shelf { min-height: 0; }
+.ed-shelf .ed-book:hover, .ed-shelf .ed-book:focus-within { width: calc(var(--h, 196px) * 0.667); }
+.ed-side--duo .ed-shelf { zoom: 1.3; }
+@media (max-width: 800px) { .ed-side--duo .ed-shelf { zoom: 1; } }
+.sp--the-making-of-a-manager .sp__futura { font-size: 7.4px; letter-spacing: 0.09em; }
+.sp--the-making-of-a-manager .sp__by { font-size: 6.4px; }
+.sp__mark--box { margin-bottom: 3px; }
