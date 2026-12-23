@@ -1974,3 +1974,5 @@ h1, h2, h3, h4 { text-wrap: balance; }
 /* the caption clears the wooden shelf edge; the close link sits under it */
 .ed-side--duo .ed-book .ed-book__cap { top: calc(100% + 40px); }
 .ed-side--duo .ed-dp--shelf .ed-dp__close { margin-top: 84px; }
+/* name only while the new logo is in progress */
+.ed-menu__name { font: 800 17px/1 var(--display); font-stretch: 62%; text-transform: uppercase; letter-spacing: 0.02em; }
