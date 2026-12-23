@@ -1948,11 +1948,6 @@ h1, h2, h3, h4 { text-wrap: balance; }
     repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.06) 0 2px, transparent 2px 9px, rgba(255, 255, 255, 0.03) 9px 10px, transparent 10px 23px),
     linear-gradient(180deg, #8a6544 0%, #6f4f34 12%, #5a3f29 60%, #3f2b1c 100%);
   box-shadow: inset 0 1px 0 rgba(255, 230, 190, 0.35), 0 18px 26px -10px rgba(0, 0, 0, 0.85); }
-.ed-side--duo .ed-book { z-index: 1; margin-right: 1px; }
-/* each book casts a soft shadow on the back of the alcove and sits on the shelf */
-.ed-side--duo .ed-book__3d { filter: drop-shadow(5px 0 6px rgba(0, 0, 0, 0.55)); }
-.ed-side--duo .ed-book::after { content: ""; position: absolute; left: -2px; right: -2px; bottom: -3px; height: 6px; border-radius: 50%; background: rgba(0, 0, 0, 0.55); filter: blur(2px); z-index: -1; }
-.ed-side--duo .ed-book:hover::after, .ed-side--duo .ed-book:focus-within::after { left: 0; right: -6px; }
 /* spines with body: round-backed light, cloth/paper grain, headbands, worn top edge */
 .ed-book__spine.sp { border-radius: 3px 3px 1px 1px; }
 .ed-book__spine.sp::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
@@ -1960,17 +1955,12 @@ h1, h2, h3, h4 { text-wrap: balance; }
     linear-gradient(90deg, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.12) 7%, rgba(255, 255, 255, 0.16) 20%, rgba(255, 255, 255, 0.07) 34%, rgba(255, 255, 255, 0) 52%, rgba(0, 0, 0, 0.1) 78%, rgba(0, 0, 0, 0.42) 100%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0, rgba(255, 255, 255, 0) 2px, rgba(0, 0, 0, 0) 85%, rgba(0, 0, 0, 0.22) 100%);
   border-radius: inherit; }
-.ed-book__spine.sp::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2; opacity: 0.32; mix-blend-mode: multiply;
+.ed-book__spine.sp::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2; opacity: 0.18;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
 .ed-book__spine.sp > * { position: relative; z-index: 1; }
 /* hardcovers: the hinge shows as two faint lines near head and tail */
 .sp--the-creative-act, .sp--becoming, .sp--shoe-dog, .sp--good-strategy-bad-strategy, .sp--the-making-of-a-manager, .sp--uplifting-design {
   box-shadow: inset 0 7px 0 -6px rgba(255, 255, 255, 0.18), inset 0 -7px 0 -6px rgba(0, 0, 0, 0.35), inset 2px 0 3px rgba(0, 0, 0, 0.22), inset -2px 0 3px rgba(0, 0, 0, 0.18) !important; }
-/* the cover turns out lit from the same side, with a little thickness */
-.ed-side--duo .ed-book__cover { box-shadow: 10px 14px 24px rgba(0, 0, 0, 0.65), inset -1px 0 0 rgba(255, 255, 255, 0.12); }
-.ed-side--duo .ed-book__cover::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(0, 0, 0, 0.35), rgba(255, 255, 255, 0.08) 4%, rgba(255, 255, 255, 0) 12%, rgba(0, 0, 0, 0) 85%, rgba(0, 0, 0, 0.18)); }
-.ed-side--duo .ed-book .ed-book__cap { top: calc(100% + 42px); }
-.ed-side--duo .ed-dp--shelf .ed-dp__fine, .ed-side--duo .ed-shelves + .ed-dp__fine { margin-top: 48px; }
 /* the shelf runs the full width of the alcove */
 .ed-side--duo .ed-shelf::before, .ed-side--duo .ed-shelf::after { content: none; }
 .ed-side--duo .ed-shelves { margin-bottom: 31px; }
@@ -1981,15 +1971,6 @@ h1, h2, h3, h4 { text-wrap: balance; }
     repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.06) 0 2px, transparent 2px 9px, rgba(255, 255, 255, 0.03) 9px 10px, transparent 10px 23px),
     linear-gradient(180deg, #8a6544 0%, #6f4f34 12%, #5a3f29 60%, #3f2b1c 100%);
   box-shadow: inset 0 1px 0 rgba(255, 230, 190, 0.35), 0 18px 26px -10px rgba(0, 0, 0, 0.85); border-radius: 1px; }
-.ed-side--duo .ed-shelves + .ed-dp__fine { position: relative; margin-top: 22px; }
+/* the caption clears the wooden shelf edge; the close link sits under it */
 .ed-side--duo .ed-book .ed-book__cap { top: calc(100% + 40px); }
-.ed-side--duo .ed-book__cap b { font-size: 17px; }
-.ed-side--duo .ed-book__cap { font-size: 14px; }
-.ed-side--duo .ed-shelves + .ed-dp__fine { transition: opacity 0.25s ease; }
-.ed-side--duo .ed-shelves:has(.ed-book:hover, .ed-book:focus-within) + .ed-dp__fine { opacity: 0; }
-.ed-side--duo .ed-dp--shelf .ed-dp__close { margin-top: 44px; }
-/* no filter on the 3D book (it flattens the turn); the wall shadow comes from the spine instead */
-.ed-side--duo .ed-book__3d { filter: none; }
-.ed-side--duo .ed-book__spine.sp { box-shadow: inset 2px 0 3px rgba(0, 0, 0, 0.22), inset -2px 0 3px rgba(0, 0, 0, 0.18), 5px 0 7px rgba(0, 0, 0, 0.5); }
-.ed-side--duo .sp--the-creative-act, .ed-side--duo .sp--becoming, .ed-side--duo .sp--shoe-dog, .ed-side--duo .sp--good-strategy-bad-strategy, .ed-side--duo .sp--the-making-of-a-manager, .ed-side--duo .sp--uplifting-design {
-  box-shadow: inset 0 7px 0 -6px rgba(255, 255, 255, 0.18), inset 0 -7px 0 -6px rgba(0, 0, 0, 0.35), inset 2px 0 3px rgba(0, 0, 0, 0.22), inset -2px 0 3px rgba(0, 0, 0, 0.18), 5px 0 7px rgba(0, 0, 0, 0.5) !important; }
+.ed-side--duo .ed-dp--shelf .ed-dp__close { margin-top: 84px; }
