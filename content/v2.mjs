@@ -319,9 +319,19 @@ export default {
     { pub: "EduTimes Africa", logo: "edutimes", ar: 3.69, title: "Understanding branding: how education made me", kind: "Interview", date: "April 2024", url: "https://edutimesafrica.com/understanding-branding-how-education-made-me-interview-with-bolutife-awakan/" },
     { pub: "The Creatives Note", logo: "creatives-note", ar: 10.28, title: "On finding design, constantly learning, investing in herself and the role of strategy in design", kind: "Interview", date: "April 2024", url: "https://thecreativesnote.substack.com/p/bolutife-awakan-brand-designer-on-finding-design" },
   ],
+  // The online press kit (About and Thoughts): her short bio from the 2026 press kit, and the
+  // professional headshots from Drive "Press kit 2026 / Headshots" (photos by Abdulmatin Jimoh).
+  pressBio: "Bolutife Awakan is a Nigerian design leader and entrepreneur working where design, business and inclusive growth meet. She builds the leadership systems that help African organisations make design commercially valuable, and the learning pathways that help more African women participate in the technology economy.",
+  pressPhotoCredit: "Photos by Abdulmatin Jimoh",
+  pressHeadshots: [
+    { key: "01-portrait", alt: "Bolutife Awakan, head and shoulders, in a white shirt and black waistcoat" },
+    { key: "02-arms-folded", alt: "Bolutife Awakan with arms folded, smiling" },
+    { key: "03-seated", alt: "Bolutife Awakan seated at a table, hand at her chin" },
+    { key: "04-laughing", alt: "Bolutife Awakan laughing" },
+  ],
   downloads: [
     { key: "press-kit", title: "Press kit", note: "Bio, photos and talk topics in one PDF.", file: "/assets/press/bolutife-awakan-press-kit-2026.pdf" },
-    { key: "headshots", title: "Headshots", note: "Six portraits, high resolution.", file: "/assets/press/bolutife-awakan-headshots.zip" },
+    { key: "headshots", title: "All headshots", note: "Four portraits from the 2025 shoot, high resolution.", file: "/assets/press/bolutife-awakan-headshots.zip" },
     { key: "cv", title: "Request CV", href: "/contact?about=cv" },
   ],
 

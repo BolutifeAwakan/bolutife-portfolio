@@ -759,6 +759,13 @@
     }
   }
 
+  // Press kit: copy the short bio.
+  document.querySelectorAll("[data-copy-bio]").forEach((b) => b.addEventListener("click", () => {
+    const t = b.closest(".ed-press__bio").querySelector("[data-bio]").textContent.trim();
+    const done = () => { b.textContent = "Copied"; setTimeout(() => (b.textContent = "Copy bio"), 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, () => {}); 
+  }));
+
   // Analytics: every link marked data-track is also counted as a named event (Book a call,
   // Invite me to speak, venture and book clicks, downloads...), with what was clicked.
   document.addEventListener("click", (e) => {
