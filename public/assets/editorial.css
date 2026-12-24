@@ -2416,7 +2416,6 @@ a:hover > .ed-ico--out, a:hover .ed-stack__go .ed-ico--out, a:hover .ed-row__go 
 .ed-intro__stage { grid-column: 2; justify-self: end; width: min(38vw, 66svh); aspect-ratio: 1 / 1; max-height: none; }
 @media (max-width: 1100px) { .ed-intro__pin { grid-template-columns: minmax(0, 1fr); } }
 /* Home intro: the statement keeps the larger text box; the picture takes the statement's height */
-.ed-intro--story .ed-intro__p { font-size: min(clamp(30px, 4.4vw, 80px), 7.6svh); }
 .ed-intro__pin { align-items: stretch; }
 .ed-intro--story .ed-intro__text { align-self: start; }
 .ed-intro__stage { align-self: stretch; height: auto; width: min(40vw, 80svh); aspect-ratio: auto; min-height: 0; }
