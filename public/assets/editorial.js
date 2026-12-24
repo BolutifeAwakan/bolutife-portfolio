@@ -226,33 +226,53 @@
     addEventListener("resize", () => { if (!menu.hidden && innerWidth > 1100) set(false); });
   }
 
-  // Rows with a photo that follows the pointer
+  // Rows with a photo that follows the pointer. One floating picture for the page: pictures are
+  // loaded ahead so a swap never shows a blank frame, and it only hides when the pointer leaves the
+  // whole list (not between rows), so moving down a list never flickers.
   if (fine) {
-    const rows = document.querySelectorAll(".ed-row[data-preview]");
+    const rows = [...document.querySelectorAll(".ed-row[data-preview]")];
     if (rows.length) {
       const peek = document.createElement("div");
       peek.className = "ed-peek";
       peek.setAttribute("aria-hidden", "true");
       const im = document.createElement("img");
       im.alt = "";
+      im.decoding = "async";
       peek.appendChild(im);
       document.body.appendChild(peek);
-      let x = 0, y = 0, px = 0, py = 0, raf = 0;
+      const ready = new Map();
+      const load = (src) => {
+        if (!ready.has(src)) {
+          const i = new Image(); i.decoding = "async"; i.src = src;
+          ready.set(src, (i.decode ? i.decode() : Promise.resolve()).catch(() => {}));
+        }
+        return ready.get(src);
+      };
+      // warm the pictures once the page is idle
+      (window.requestIdleCallback || ((f) => setTimeout(f, 1200)))(() => rows.forEach((r) => load(r.dataset.preview)));
+      let x = 0, y = 0, px = 0, py = 0, raf = 0, on = false, hideT = 0, want = "";
       const loop = () => {
         px += (x - px) * 0.18; py += (y - py) * 0.18;
-        peek.style.left = `${px}px`; peek.style.top = `${py}px`;
-        raf = Math.abs(x - px) + Math.abs(y - py) > 0.5 ? requestAnimationFrame(loop) : 0;
+        peek.style.transform = `translate3d(${px}px, ${py}px, 0)`;
+        raf = Math.abs(x - px) + Math.abs(y - py) > 0.3 ? requestAnimationFrame(loop) : 0;
       };
-      rows.forEach((r) => {
-        r.addEventListener("pointerenter", (e) => {
-          if (!r.dataset.preview) return;
-          im.src = r.dataset.preview;
-          x = px = e.clientX; y = py = e.clientY;
-          peek.classList.add("is-on");
+      const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+      const show = (src) => {
+        want = src;
+        clearTimeout(hideT);
+        load(src).then(() => {
+          if (want !== src) return;
+          if (im.getAttribute("src") !== src) im.src = src;
+          if (!on) { on = true; px = x; py = y; peek.style.transform = `translate3d(${px}px, ${py}px, 0)`; peek.classList.add("is-on"); }
         });
-        r.addEventListener("pointermove", (e) => { x = e.clientX + 40; y = e.clientY; if (!raf) raf = requestAnimationFrame(loop); });
-        r.addEventListener("pointerleave", () => peek.classList.remove("is-on"));
+      };
+      const hide = () => { want = ""; clearTimeout(hideT); hideT = setTimeout(() => { on = false; peek.classList.remove("is-on"); }, 90); };
+      rows.forEach((r) => {
+        r.addEventListener("pointerenter", (e) => { x = e.clientX + 28; y = e.clientY - 20; if (r.dataset.preview) show(r.dataset.preview); });
+        r.addEventListener("pointermove", (e) => { x = e.clientX + 28; y = e.clientY - 20; kick(); });
+        r.addEventListener("pointerleave", hide);
       });
+      addEventListener("scroll", () => { if (on) hide(); }, { passive: true });
     }
   }
 
@@ -533,12 +553,14 @@
     // the message box suggests what to write for the subject chosen
     const hints = (() => { try { return JSON.parse(form.dataset.hints || "{}"); } catch { return {}; } })();
     const box = form.querySelector("textarea[name=message]");
-    form.querySelectorAll('input[name="about"]').forEach((r) => r.addEventListener("change", () => { if (box && hints[r.value]) box.placeholder = hints[r.value]; }));
+    const pick = form.querySelector('[name="about"]');
+    pick && pick.addEventListener("change", () => { if (box && hints[pick.value]) box.placeholder = hints[pick.value]; });
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const f = new FormData(form);
       const about = f.get("about") || "project";
-      const label = form.querySelector(`input[name="about"][value="${about}"]`)?.parentElement.textContent.trim() || "Hello";
+      const opt = form.querySelector(`[name="about"] option[value="${about}"]`) || form.querySelector(`input[name="about"][value="${about}"]`)?.parentElement;
+      const label = opt?.textContent.trim() || "Hello";
       track(about === "speaking" ? "speaking_submit" : "contact_submit", about);
       const subject = `${label}: ${f.get("name")}`;
       const body = `${f.get("message")}\n\n${f.get("name")}\n${f.get("email")}`;
