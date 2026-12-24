@@ -2220,3 +2220,5 @@ a:hover > .ed-ico--out, a:hover .ed-stack__go .ed-ico--out, a:hover .ed-row__go 
 :where(h1, h2, h3, h4, h5, h6, p, li, figcaption, blockquote, dt, dd, label, legend, small, .ed-path__text) { text-wrap: balance; }
 :where(.ed-story__body, .ed-case__body, .ed-case__text, .ed-talk__body, .ed-bookf__text, .ed-bookhero__text, .ed-article, .ed-prose) :where(p, li) { text-wrap: pretty; }
 .ed-path__y { margin-left: 0.9em; color: var(--ash); font-variant-numeric: tabular-nums; }
+.ed-quote-big blockquote p { max-width: none; text-wrap: balance; }
+.ed-quote-big blockquote p { font-size: clamp(40px, 6.3vw, 120px); line-height: 0.98; }
