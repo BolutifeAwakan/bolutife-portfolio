@@ -2063,3 +2063,40 @@ h1, h2, h3, h4 { text-wrap: balance; }
 @media (max-width: 700px) { .ed-opts, .ed-step__pair { grid-template-columns: minmax(0, 1fr); } }
 /* every section's short intro line is set the same way */
 .ed-side__top .ed-side__line { font-weight: 400; line-height: 1.55; }
+
+/* Arrows, drawn like the back arrow: → goes on to a page here, ↗ opens another site */
+.ed-ico { display: inline-block; flex: none; width: 0.95em; height: 0.72em; margin-left: 0.45em; vertical-align: 0.02em; overflow: visible; transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.1, 1); }
+.ed-ico--out { width: 0.72em; height: 0.72em; }
+a:hover > .ed-ico--next, a:hover .ed-stack__go .ed-ico--next, a:hover .ed-row__go .ed-ico--next { transform: translateX(3px); }
+a:hover > .ed-ico--out, a:hover .ed-stack__go .ed-ico--out, a:hover .ed-row__go .ed-ico--out { transform: translate(2px, -2px); }
+.ed-vc__open .ed-ico { width: 40%; height: 40%; margin: 0; vertical-align: middle; }
+.ed-vc__a:hover .ed-vc__open .ed-ico { transform: translateX(3px); }
+
+/* ---- One system for interactions ----
+   List rows (notes, what I do, press…): the row lights up, the title steps in, a picture follows the pointer, the label's arrow moves.
+   Picture cards (ventures, work, talks and books): the picture eases in, darkens a touch, a round arrow appears in its corner, the title takes the accent.
+   Bands (selected work, ventures page): the picture eases in, the title takes the accent, the label underlines and its arrow moves. */
+.ed-vc__f, .ed-grid a figure { position: relative; }
+.ed-grid a figure:not(.ed-grid__book)::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0); transition: background 0.4s ease; pointer-events: none; }
+.ed-grid a:hover figure:not(.ed-grid__book)::after, .ed-grid a:focus-visible figure:not(.ed-grid__book)::after { background: rgba(0, 0, 0, 0.18); }
+.ed-cgo { position: absolute; z-index: 2; right: clamp(14px, 1.6vw, 24px); bottom: clamp(14px, 1.6vw, 24px); display: grid; place-items: center; width: clamp(48px, 4.4vw, 64px); aspect-ratio: 1; border-radius: 50%; background: var(--gold); color: #fff; transform: scale(0.6); opacity: 0; transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.1, 1), opacity 0.3s ease; pointer-events: none; }
+.ed-cgo .ed-ico { width: 40%; height: 40%; margin: 0; vertical-align: middle; }
+.ed-cgo .ed-ico--out { width: 34%; height: 34%; }
+.ed-vc__a:hover .ed-cgo, .ed-vc__a:focus-visible .ed-cgo, .ed-grid a:hover .ed-cgo, .ed-grid a:focus-visible .ed-cgo { transform: scale(1); opacity: 1; }
+.ed-vc__a:hover .ed-cgo .ed-ico--next, .ed-grid a:hover .ed-cgo .ed-ico--next { transform: translateX(3px); }
+.ed-vc__a:hover .ed-cgo .ed-ico--out, .ed-grid a:hover .ed-cgo .ed-ico--out { transform: translate(2px, -2px); }
+@media (hover: none) { .ed-cgo { transform: scale(0.8); opacity: 1; } }
+.ed-grid__book .ed-cgo { right: 8%; bottom: 8%; }
+/* What I do, as list rows: the line runs wide so it stays within two lines */
+.ed-rows--do .ed-row__s { max-width: 62ch; }
+
+/* Notes and What I do share one row: title on the left half, its line on the right half */
+@media (min-width: 1101px) {
+  .ed-rows--notes .ed-row__a--nok { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 10rem; }
+  .ed-rows--notes .ed-row__a--nok > .ed-row__t { grid-column: 1; }
+  .ed-rows--notes .ed-row__a--nok > .ed-row__s { grid-column: 2; max-width: 62ch; }
+  .ed-rows--notes .ed-row__a--nok > .ed-row__go { grid-column: 3; }
+}
+/* Short descriptive text sets in even lines: no long first line over a short second one */
+.ed-stack__s, .ed-vc__s, .ed-row__s, .ed-grid__s, .ed-split__line, .ed-open__line p, .ed-case__s, .ed-side__line,
+.ed-talk__t, .ed-article__s, .ed-bookhero__sub, .ed-next__s, .ed-dp__s, .ed-vent__line, .ed-tc__by, .ed-note, .ed-foot__news p { text-wrap: balance; }
