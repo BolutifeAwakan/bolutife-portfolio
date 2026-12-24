@@ -2405,3 +2405,7 @@ a:hover > .ed-ico--out, a:hover .ed-stack__go .ed-ico--out, a:hover .ed-row__go 
 .ed-roll::after { color: var(--bone); }
 .ed-su--link { display: flex; align-items: center; border: 0; padding: 0; }
 .ed-work__links--page { margin: 0 0 var(--block); } .ed-work__links--page .ed-link:not([aria-current]) { color: var(--ash); }
+/* Home intro: text and picture share one top edge, the row centred in the screen */
+.ed-intro__pin { align-content: center; align-items: start; }
+
+.ed-intro__shot--whole img { object-fit: contain; }
