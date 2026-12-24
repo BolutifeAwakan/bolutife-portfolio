@@ -883,6 +883,8 @@
       tc.querySelector(".ed-tc__t").textContent = d.title;
       tc.querySelector(".ed-tc__by").textContent = `A film by ${d.by}`;
       tc.querySelector(".ed-tc__y").textContent = d.year;
+      const num = tc.querySelector(".ed-tc__num"); if (num) num.textContent = String(d.year || "").slice(-2);
+      if (d.tc) tc.style.setProperty("--tc", d.tc);
       tc.classList.add("is-in");
     };
     rows.forEach((r, i) => {

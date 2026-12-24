@@ -57,7 +57,7 @@ If you can answer that, the creativity will take care of itself.`,
     add: true,
     order: -1,
     tags: ["Leadership", "Strategy"],
-    title: "Where Strategy Meets Tuesday",
+    title: "Strategy Meets Tuesday",
     summary: "Big reforms only count when people can feel them in their everyday lives.",
     intro: "Leaders love the macro: the strategy, the system, the reform. The real test is whether any of it reaches the micro, the ordinary Tuesday of the people it is meant to serve.",
     sections: [

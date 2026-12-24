@@ -2352,3 +2352,22 @@ a:hover > .ed-ico--out, a:hover .ed-stack__go .ed-ico--out, a:hover .ed-row__go 
 @media (max-width: 800px) { .ed-side--duo .ed-side__aside { grid-column: 1; padding-bottom: 0; } }
 .ed-tc__still picture, .ed-tc__still img { object-position: 50% 40%; }
 @media (max-width: 800px) { .ed-badge--c .ed-badge__strap { height: calc(96px + 400px); } .ed-about-hero:has(.ed-badge--c) { padding-top: calc(96px + 56vw * 1.41 + 48px); } }
+/* back links above a big page title stay clickable */
+.ed-label--top { position: relative; z-index: 3; }
+.ed-article__head .ed-label { position: relative; z-index: 3; }
+/* a button after a list sits clear of the last rule */
+.ed-rows + .ed-actions, .ed-rows--notes + .ed-actions { margin-top: clamp(28px, 3vw, 40px); }
+.ed-sign--side { left: 58%; top: 62%; bottom: auto; font-size: 0.56em; transform: rotate(-8deg); transform-origin: 0 50%; }
+/* Films preview: a film leader in the film's colour */
+.ed-tc--leader { --tc: #5b3a1e; place-items: center; background: radial-gradient(120% 90% at 50% 40%, color-mix(in srgb, var(--tc) 100%, #fff 8%), color-mix(in srgb, var(--tc) 55%, #000) 75%); transition: background 0.5s ease; }
+.ed-tc__leader { position: absolute; left: 50%; top: 38%; width: 62%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; border: 1.5px solid rgba(243, 239, 230, 0.35); box-shadow: inset 0 0 0 10px rgba(243, 239, 230, 0.04), 0 0 0 18px rgba(243, 239, 230, 0.03); display: grid; place-items: center; }
+.ed-tc__leader::before, .ed-tc__leader::after { content: ""; position: absolute; background: rgba(243, 239, 230, 0.22); }
+.ed-tc__leader::before { left: -30%; right: -30%; top: 50%; height: 1px; }
+.ed-tc__leader::after { top: -30%; bottom: -30%; left: 50%; width: 1px; }
+.ed-tc__num { position: relative; z-index: 1; font: 800 clamp(90px, 12vw, 200px)/0.8 var(--display); font-stretch: 62%; color: transparent; -webkit-text-stroke: 1.5px rgba(243, 239, 230, 0.55); }
+.ed-tc--leader .ed-tc__in { align-self: end; justify-items: start; gap: 10px; width: 100%; padding: 0 8% 9%; text-align: left; }
+.ed-tc--leader .ed-tc__t { font-size: clamp(40px, 4.4vw, 76px); }
+.ed-tc--leader .ed-tc__by { color: rgba(243, 239, 230, 0.75); }
+.ed-tc--leader .ed-tc__y { display: none; }
+.ed-story__lead { max-width: 34ch; }
+.ed-sign--side { top: 46%; }

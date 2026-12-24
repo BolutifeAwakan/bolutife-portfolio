@@ -296,7 +296,7 @@ export default {
   ],
 
   // Added to the top of Recognition.
-  awardsLatest: [{ title: "DLX Exponential Design Leader", org: "", year: "2026", preview: "/assets/photos/fla-look-640.jpg" }],
+  awardsLatest: [{ title: "Exponential Design Leader (DLX)", org: "", year: "2026", preview: "/assets/photos/fla-award-720.jpg" }],
 
   // Press and speaking downloads on Thoughts. Each asks for a name and email first.
   // Talks given, with photos from the 2026 press kit.
