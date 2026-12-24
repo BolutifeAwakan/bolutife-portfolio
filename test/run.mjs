@@ -50,7 +50,7 @@ for (const dir of ["brand-book", "personal-editorial", "the-book"]) {
     ok(/<h1[\s>]/.test(out.html), `${dir} ${p} has no h1`);
     ok(out.html.includes('href="#main"'), `${dir} ${p} has no skip link`);
     ok(out.html.includes('name="robots" content="noindex'), `${dir} ${p} preview is indexable`);
-    ok(out.html.includes(`rel="canonical" href="https://bolutifeawakan.com${p}"`), `${dir} ${p} canonical is wrong`);
+    ok(out.html.includes(`rel="canonical" href="https://www.bolutifeawakan.com${p}"`), `${dir} ${p} canonical is wrong`);
     const imgs = out.html.match(/<img [^>]*>/g) || [];
     ok(imgs.every((t) => / alt="/.test(t)), `${dir} ${p} has an image without alt`);
     // links inside a preview stay inside it
