@@ -937,4 +937,22 @@
       b.addEventListener("click", () => on(b));
     });
   });
+
+  // Headshot reel: two at a time; the arrows move a pair along, swipe and trackpad scroll too.
+  document.querySelectorAll("[data-reel]").forEach((r) => {
+    const track = r.querySelector("[data-reel-track]");
+    const prev = r.querySelector("[data-reel-prev]");
+    const next = r.querySelector("[data-reel-next]");
+    if (!track || !prev || !next) return;
+    const step = () => track.clientWidth + parseFloat(getComputedStyle(track).columnGap || 0);
+    const sync = () => {
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    };
+    prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
+    next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
+    track.addEventListener("scroll", () => requestAnimationFrame(sync), { passive: true });
+    addEventListener("resize", sync);
+    sync();
+  });
 })();
