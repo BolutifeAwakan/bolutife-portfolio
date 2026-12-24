@@ -2260,3 +2260,10 @@ a:hover > .ed-ico--out, a:hover .ed-stack__go .ed-ico--out, a:hover .ed-row__go 
 .ed-badge__cut img { filter: none; }
 .ed-badge .ed-badge__vname { bottom: 18cqw; font-size: 12.6cqw; }
 .ed-quote-big blockquote p::before, .ed-quote-big blockquote p::after { color: var(--ash); }
+/* the portrait: a head-and-shoulders photo on black, in a photo window */
+.ed-badge__shot { position: absolute; z-index: 1; right: 6cqw; top: 55cqw; width: 64cqw; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 1.4cqw; background: #0b0b0c; }
+.ed-badge__shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ed-badge .ed-badge__vname { bottom: 19cqw; font-size: 12.2cqw; }
+.ed-badge .ed-badge__vname span:last-child { color: #4b4ce0; background: none; -webkit-background-clip: border-box; background-clip: border-box; }
+.ed-badge__kine { right: 9cqw; bottom: auto; top: calc(55cqw + 80cqw - 7cqw); width: 13cqw; }
+.ed-badge__shot img { transform: scale(1.1); transform-origin: 50% 100%; }
