@@ -2385,3 +2385,23 @@ a:hover > .ed-ico--out, a:hover .ed-stack__go .ed-ico--out, a:hover .ed-row__go 
 .ed-tops__side .ed-tops__else { margin-top: 10px; color: var(--ash); }
 @media (max-width: 800px) { .ed-tops { grid-template-columns: minmax(0, 1fr); } .ed-tops__list, .ed-tops__side { grid-column: 1; } .ed-tops__cap { min-height: 0; } }
 .ed-worknav--home { margin-top: 0; } .ed-work__all { margin-top: clamp(32px, 4vw, 56px); }
+
+/* No violet on type: underlines and text accents are the page cream; hovering a title dims it
+   slightly instead of turning it violet. (Violet stays only on non-text marks.) */
+:root { --t-hover: #b8b0a3; }
+.ed-stack__go { background-image: linear-gradient(var(--bone), var(--bone)); }
+.ed-tabs button { background-image: linear-gradient(var(--bone), var(--bone)); }
+.ed-foot__mail a { border-bottom-color: var(--bone); }
+.ed-om__b:focus-visible .ed-om__t { text-decoration-color: var(--bone); }
+.ed-worknav__a.is-on sup, .ed-worknav__a sup { color: inherit; }
+.ed-link:hover, .ed-su button:hover, .ed-dp__close:hover, .ed-foot__mail a:hover, .ed-foot__nav a:hover, .ed-foot__social a:hover, .ed-index a:hover,
+.ed-stack__a:hover .ed-stack__t, .ed-grid a:hover .ed-grid__t, .ed-teaser:hover .ed-teaser__t, .ed-rows--xl div.ed-row__a:hover .ed-row__t, .ed-rows--md div.ed-row__a:hover .ed-row__t,
+.ed-rows--std div.ed-row__a:hover .ed-row__t, .ed-bookf__a:hover .ed-bookf__t, .ed-next a:hover .ed-next__t, .ed-vcard__a:hover .ed-vcard__t, .ed-obj__b:hover .ed-obj__name,
+.ed-obj__b[aria-expanded="true"] .ed-obj__name, .ed-do__i:hover .ed-do__t, .ed-vc__a:hover .ed-vc__go, .ed-vc__a:hover .ed-vc__t, .ed-om__b:hover .ed-om__plus, .ed-om__b.is-hot .ed-om__plus { color: var(--t-hover); }
+.ed-say__av--i, .ed-step:focus-within .ed-step__n { color: var(--bone); }
+.ed-badge .ed-badge__note span:first-child, .ed-badge--b .ed-badge__note span:first-child { color: inherit; }
+.ed-field input:focus, .ed-field textarea:focus, .ed-form--simple input:focus, .ed-form--simple textarea:focus, .ed-form--simple select:focus, .ed-su:focus-within { border-color: var(--bone); }
+.ed-marquee span::after { color: var(--ash); }
+.ed-roll::after { color: var(--bone); }
+.ed-su--link { display: flex; align-items: center; border: 0; padding: 0; }
+.ed-work__links--page { margin: 0 0 var(--block); } .ed-work__links--page .ed-link:not([aria-current]) { color: var(--ash); }
