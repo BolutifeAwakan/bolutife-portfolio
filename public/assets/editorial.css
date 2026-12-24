@@ -2131,3 +2131,9 @@ a:hover > .ed-ico--out, a:hover .ed-stack__go .ed-ico--out, a:hover .ed-row__go 
 .ed-form__send { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 4px; }
 .ed-form__send .ed-note { margin: 0; }
 @media (max-width: 700px) { .ed-form__pair { grid-template-columns: minmax(0, 1fr); } }
+
+/* Page heroes (every page but home): the same space from the big title to the first thing on the page */
+:root { --hero-gap: clamp(88px, 11vw, 160px); }
+.ed-open { margin-bottom: var(--hero-gap); }
+.ed-open + * { padding-top: 0 !important; margin-top: 0 !important; }
+.ed-open + * > :first-child { margin-top: 0 !important; }
