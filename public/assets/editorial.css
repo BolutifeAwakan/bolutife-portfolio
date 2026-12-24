@@ -2384,3 +2384,4 @@ a:hover > .ed-ico--out, a:hover .ed-stack__go .ed-ico--out, a:hover .ed-row__go 
 .ed-tops__side .ed-link { display: table; margin-top: 18px; }
 .ed-tops__side .ed-tops__else { margin-top: 10px; color: var(--ash); }
 @media (max-width: 800px) { .ed-tops { grid-template-columns: minmax(0, 1fr); } .ed-tops__list, .ed-tops__side { grid-column: 1; } .ed-tops__cap { min-height: 0; } }
+.ed-worknav--home { margin-top: 0; } .ed-work__all { margin-top: clamp(32px, 4vw, 56px); }
