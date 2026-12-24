@@ -2423,3 +2423,9 @@ a:hover > .ed-ico--out, a:hover .ed-stack__go .ed-ico--out, a:hover .ed-row__go 
 .ed-intro__pin { column-gap: calc(var(--rg) * 2); }
 .ed-intro__stage { align-self: start; width: min(34vw, 64svh); height: auto; aspect-ratio: 1 / 1; }
 .ed-intro--story .ed-intro__p { text-wrap: balance; }
+/* Home intro: compact text measure, fixed gutter, picture sits beside the text */
+@media (min-width: 1101px) {
+  .ed-intro__pin { grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(48px, 5vw, 80px); }
+  .ed-intro--story .ed-intro__p { max-width: 12.8em; }
+  .ed-intro__stage { width: min(100%, 64svh); justify-self: start; }
+}
