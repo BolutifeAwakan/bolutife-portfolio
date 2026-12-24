@@ -88,7 +88,7 @@ export default {
       slug: "design-lever",
       name: "Design Lever Inc.",
       role: "Founder",
-      kind: "Company",
+      kind: "Design leadership company",
       line: "A design leadership firm helping African businesses build stronger design functions while creating opportunities for designers to grow.",
       body: "Design Lever helps growth-stage businesses use design for growth, revenue and savings, and helps great designers become great leaders.",
       offers: [
@@ -186,11 +186,14 @@ export default {
       // (`standin: true`, from Unsplash) until her own hangout photos replace them.
       {
         title: "Fashion", format: "lookbook", photo: "chair-gold",
+        // The big picture beside the list: her own photos and video stills, from her archive.
+        preview: "/assets/side/fashion-suit", previewAlt: "Bolutife in a striped suit, studio portrait",
         body: "Dressing is how I tell my own story.",
         gallery: ["fla-look", "garden-sun", "steps-smile", "lawn-stand", "arch-white", "textile-dark", "lawn-crouch", "arch-mono", "doorway-dark"],
       },
       {
         title: "Music", format: "playlist",
+        preview: "/assets/side/music-concert", previewAlt: "A concert at OVO Arena Wembley, from the crowd",
         image: "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/f1/61/a1/f161a175-cbb5-b371-bc0c-14d6fd60264e/67730ee9-be73-467c-80df-07f47e56c05b.jpg/600x600bb.jpg",
         body: "I sang and played instruments before I designed anything.",
         items: [
@@ -203,6 +206,7 @@ export default {
       },
       {
         title: "Books", format: "shelf",
+        preview: "/assets/side/books-reading", previewAlt: "Bolutife holding Uplifting Design on a flight",
         image: "https://is1-ssl.mzstatic.com/image/thumb/Publication122/v4/a3/c3/73/a3c37376-b40b-d71f-9f18-78c2f9d08831/9780593653425.d.jpg/600x600bb.jpg",
         body: "Reading books.",
         items: [
@@ -221,15 +225,13 @@ export default {
       },
       {
         title: "Films", format: "posters",
-        image: "https://upload.wikimedia.org/wikipedia/en/c/c8/Lionheart_%282018_film%29_poster.jpg",
-        imageAlt: "Lionheart film poster",
         body: "Seeing movies.",
-        // Posters are the films' own (from their Wikipedia pages).
+        // Shown as title cards (no outside posters) until her own cinema photos are added.
         items: [
-          {"title": "Lionheart", "year": "2018", "by": "Genevieve Nnaji", "posters": ["https://upload.wikimedia.org/wikipedia/en/c/c8/Lionheart_%282018_film%29_poster.jpg"]},
-          {"title": "The Woman King", "year": "2022", "by": "Gina Prince-Bythewood", "posters": ["https://upload.wikimedia.org/wikipedia/en/0/0a/The_Woman_King_%28film%29_poster.jpg", "https://upload.wikimedia.org/wikipedia/en/2/2c/The_Woman_King_poster.jpg"]},
-          {"title": "Hidden Figures", "year": "2016", "by": "Theodore Melfi", "posters": ["https://upload.wikimedia.org/wikipedia/en/4/4f/The_official_poster_for_the_film_Hidden_Figures%2C_2016.jpg"]},
-          {"title": "Spirited Away", "year": "2001", "by": "Hayao Miyazaki", "posters": ["https://upload.wikimedia.org/wikipedia/en/d/db/Spirited_Away_Japanese_poster.png"]},
+          {"title": "Lionheart", "year": "2018", "by": "Genevieve Nnaji"},
+          {"title": "The Woman King", "year": "2022", "by": "Gina Prince-Bythewood"},
+          {"title": "Hidden Figures", "year": "2016", "by": "Theodore Melfi"},
+          {"title": "Spirited Away", "year": "2001", "by": "Hayao Miyazaki"},
         ],
       },
       {
@@ -247,12 +249,13 @@ export default {
       },
       {
         title: "Sports", format: "sports",
+        preview: "/assets/side/sport-tabletennis", previewAlt: "Bolutife playing table tennis in a garden",
         image: "https://images.unsplash.com/photo-1781152791873-ced9456b14ac?w=1600&q=85&auto=format&fit=crop",
         imageAlt: "Football under stadium lights",
         body: "Watching, playing and keeping up.",
-        // Unsplash: Maryam Tello (football), Khanh Do (table tennis), Emanuel Ekström (Formula 1).
+        // Football and table tennis are her own clips; Formula 1 is from Unsplash (Emanuel Ekström).
         items: [
-          {"title": "Football", "image": "https://images.unsplash.com/photo-1781152791873-ced9456b14ac?w=1600&q=85&auto=format&fit=crop", "alt": "Football under stadium lights"},
+          {"title": "Football", "image": "/assets/side/sport-football-1280.jpg", "alt": "Watching a match at home with friends"},
           {"title": "Table tennis", "image": "/assets/side/sport-tabletennis-1280.jpg", "alt": "Bolutife playing table tennis in a garden"},
           {"title": "Car racing", "image": "https://images.unsplash.com/photo-1762857362511-86142780dc43?w=1600&q=85&auto=format&fit=crop", "alt": "A red Formula 1 car"},
         ],

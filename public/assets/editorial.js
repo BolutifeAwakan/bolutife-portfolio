@@ -530,6 +530,10 @@
   // Contact form: opens an email draft with the message filled in
   const form = document.querySelector(".ed-form[data-mailto]");
   if (form) {
+    // the message box suggests what to write for the subject chosen
+    const hints = (() => { try { return JSON.parse(form.dataset.hints || "{}"); } catch { return {}; } })();
+    const box = form.querySelector("textarea[name=message]");
+    form.querySelectorAll('input[name="about"]').forEach((r) => r.addEventListener("change", () => { if (box && hints[r.value]) box.placeholder = hints[r.value]; }));
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const f = new FormData(form);
@@ -828,17 +832,20 @@
     });
   });
 
-  // Films: the letterboard lights the poster of whichever title you point at or choose.
+  // Films: the letterboard puts the title card of whichever film you point at or choose on the screen beside it.
   document.querySelectorAll("[data-board]").forEach((b) => {
-    const rows = [...b.querySelectorAll(".ed-board__r")], ps = [...b.querySelectorAll(".ed-board__p")];
+    const rows = [...b.querySelectorAll(".ed-board__r")];
+    const sec = b.closest("[data-offmenu]");
     const on = (i) => {
       rows.forEach((r, k) => { r.classList.toggle("is-on", k === i); r.setAttribute("aria-pressed", String(k === i)); });
-      ps.forEach((p, k) => p.classList.toggle("is-on", k === i));
-      // on wide screens the big picture on the left is the poster case
-      const sec = b.closest("[data-offmenu]"), shot = sec && sec.querySelector(".ed-om__shot.is-on img");
-      if (shot && rows[i].dataset.poster && shot.getAttribute("src") !== rows[i].dataset.poster) {
-        shot.removeAttribute("srcset"); shot.src = rows[i].dataset.poster;
-      }
+      const tc = sec && sec.querySelector("[data-titlecard]"), d = rows[i].dataset;
+      if (!tc || tc.dataset.on === String(i)) return;
+      tc.dataset.on = String(i);
+      tc.classList.remove("is-in"); void tc.offsetWidth;
+      tc.querySelector(".ed-tc__t").textContent = d.title;
+      tc.querySelector(".ed-tc__by").textContent = `A film by ${d.by}`;
+      tc.querySelector(".ed-tc__y").textContent = d.year;
+      tc.classList.add("is-in");
     };
     rows.forEach((r, i) => {
       r.addEventListener("pointerenter", () => { if (fine) on(i); });
