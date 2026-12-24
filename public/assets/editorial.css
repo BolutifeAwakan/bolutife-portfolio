@@ -2429,3 +2429,7 @@ a:hover > .ed-ico--out, a:hover .ed-stack__go .ed-ico--out, a:hover .ed-row__go 
   .ed-intro--story .ed-intro__p { max-width: 12.8em; }
   .ed-intro__stage { width: min(100%, 64svh); justify-self: start; }
 }
+/* Picture cards: the usual text-and-arrow link under the words, no corner circle */
+.ed-cgo { display: none; }
+.ed-card__go { grid-area: auto; display: inline-block; justify-self: start; margin-top: clamp(14px, 1.4vw, 20px); color: var(--bone); }
+.ed-vc__a:hover .ed-card__go, .ed-vc__a:focus-visible .ed-card__go, .ed-grid a:hover .ed-card__go, .ed-grid a:focus-visible .ed-card__go { background-size: 100% 2px; }
