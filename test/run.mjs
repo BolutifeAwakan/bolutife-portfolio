@@ -45,7 +45,7 @@ for (const dir of ["brand-book", "personal-editorial", "the-book"]) {
     const out = await route(`/preview/${dir}${p === "/" ? "" : p}`, {}, {});
     ok(out.status === 200, `${dir} ${p} returned ${out.status}`);
     if (out.status !== 200) continue;
-    const text = strip(out.html);
+    const text = strip(out.html.replace(/&nbsp;/g, " "));
     for (const s of (dir === "personal-editorial" && mustEd[p]) || must[p] || []) ok(text.includes(strip(s)), `${dir} ${p} is missing "${s.slice(0, 50)}"`);
     ok(/<h1[\s>]/.test(out.html), `${dir} ${p} has no h1`);
     ok(out.html.includes('href="#main"'), `${dir} ${p} has no skip link`);

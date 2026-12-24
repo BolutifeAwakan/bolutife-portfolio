@@ -738,16 +738,25 @@
     }));
   });
 
-  // About badge: the hologram and gold foil catch the light where the pointer is.
+  // About pass: the laminate, foil and edge catch the light where the pointer is, the card leans
+  // towards the pointer when it is close, and pressing it turns it over.
   const card = document.querySelector("[data-badge-card]");
-  if (card && fine && !still) {
-    card.closest("section").addEventListener("pointermove", (e) => {
-      const r = card.getBoundingClientRect();
-      const x = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
-      card.style.setProperty("--mx", `${x.toFixed(1)}%`);
-      card.style.setProperty("--rot", (x * 3.6).toFixed(1));
-      card.style.setProperty("--my", `${Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100)).toFixed(1)}%`);
-    }, { passive: true });
+  if (card) {
+    card.addEventListener("click", () => card.setAttribute("aria-pressed", String(card.getAttribute("aria-pressed") !== "true")));
+    if (fine && !still) {
+      const sec = card.closest("section");
+      sec.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        const u = (e.clientX - r.left) / r.width, v = (e.clientY - r.top) / r.height;
+        card.style.setProperty("--mx", `${(Math.max(-0.2, Math.min(1.2, u)) * 100).toFixed(1)}%`);
+        card.style.setProperty("--my", `${(Math.max(-0.2, Math.min(1.2, v)) * 100).toFixed(1)}%`);
+        card.style.setProperty("--rot", (u * 360).toFixed(1));
+        const near = u > -0.25 && u < 1.25 && v > -0.15 && v < 1.15;
+        card.style.setProperty("--ty", near ? `${((Math.max(0, Math.min(1, u)) - 0.5) * 16).toFixed(2)}deg` : "0deg");
+        card.style.setProperty("--tx", near ? `${((0.5 - Math.max(0, Math.min(1, v))) * 10).toFixed(2)}deg` : "0deg");
+      }, { passive: true });
+      sec.addEventListener("pointerleave", () => { card.style.setProperty("--tx", "0deg"); card.style.setProperty("--ty", "0deg"); });
+    }
   }
 
   // Analytics: every link marked data-track is also counted as a named event (Book a call,

@@ -20,8 +20,8 @@ export default {
     aboutTags: ["Design", "Sports", "Music"],
     aboutPortrait: m("9vkqDqHCLLTttnzUv4cnm8zgf1A.jpg"),
     aboutParagraphs: [
-      "I'm Bolutife, a brand identity designer and CD who believes that to be a better designer is to be a better human. You can't design something people feel until you've done the work to feel things yourself. I've spent over a decade building brands across Lagos, Nigeria, the US, Canada, and parts of Europe, and the thing my clients and employers say about me most is that I'm their partner. I care, and I never leave them to figure things out alone. I learnt that early, being the first child of many siblings. Care, ownership and responsibility aren't just some skills I picked up, they are a part of my person.",
-      "I'm tactical enough to execute and visionary enough to imagine what hasn't been tried yet. Have a look at the work. If it moves you the way it's moved my clients, say hello.",
+      "I'm Bolutife, a designer and creative director specialised in creating functional strategy and brand systems, who believes that to be a better designer is to be a better human. You can only design what people feel once you've learnt to feel it yourself. I've spent over a decade building brands across Lagos, Nigeria, the US, Canada, and parts of Europe, and the thing my clients and employers say about me most is that I'm their partner. I care, and I never leave them to figure things out alone. I learnt that early, being the first child of many siblings. Care, ownership and responsibility aren't just some skills I picked up, they are a part of my person.",
+      "As much as I'm a visionary, I'm also an operator. I like to break things down to their fundamentals and build them back up, and to get results in execution as much as in strategy. Have a look at my work, and if it moves you the way it's moved my clients, say hello.",
     ],
     nowPlaying: {
       song: "Beautiful Rain",
