@@ -2487,3 +2487,19 @@ a:hover > .ed-ico--out, a:hover .ed-stack__go .ed-ico--out, a:hover .ed-row__go 
 .ed-tc__t, .ed-tc--still .ed-tc__t, .ed-tc--leader .ed-tc__t { font-size: var(--t-h3); }
 .ed-tops__t { font-size: var(--t-h3); }
 .ed-foot__mail a { font-size: var(--t-h4); }
+/* Selected work keeps its full-width split headline (the one deliberate exception to H2) */
+.ed-work .ed-work__h { margin-bottom: var(--block); }
+/* Topics: a real gutter between the list and the line beside it */
+@media (min-width: 801px) { .ed-tops { column-gap: clamp(56px, 6vw, 112px); } }
+/* Fashion: the chosen outfit is shown by brightness, not a frame */
+.ed-looks__b.is-on .ed-looks__f, .ed-looks__b:hover .ed-looks__f { outline-color: transparent; }
+/* Press kit: bio runs the width of its column; downloads at its foot, small, level with the headshots */
+.ed-press__grid { column-gap: clamp(32px, 3vw, 48px); align-items: stretch; }
+.ed-press__bio { display: flex; flex-direction: column; align-items: flex-start; }
+.ed-press__bio p { max-width: none; }
+.ed-press__dl { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: auto; padding-top: 32px; }
+.ed-press__dl .ed-card__go { margin-top: 0; }
+.ed-press__dl a:hover { background-size: 100% 2px; }
+.ed-ico--down { width: 0.8em; height: 0.8em; }
+a:hover .ed-ico--down { transform: translateY(2px); }
+@media (min-width: 801px) { .ed-press__dl { margin-bottom: 56px; } }
