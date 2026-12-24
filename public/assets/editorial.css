@@ -2419,3 +2419,6 @@ a:hover > .ed-ico--out, a:hover .ed-stack__go .ed-ico--out, a:hover .ed-row__go 
 .ed-intro__pin { align-items: stretch; }
 .ed-intro--story .ed-intro__text { align-self: start; }
 .ed-intro__stage { align-self: stretch; height: auto; width: min(40vw, 80svh); aspect-ratio: auto; min-height: 0; }
+/* Home intro: the statement keeps its wide text box; the picture is a whole square beside it */
+.ed-intro__pin { column-gap: calc(var(--rg) * 2); }
+.ed-intro__stage { align-self: start; width: min(34vw, 64svh); height: auto; aspect-ratio: 1 / 1; }
