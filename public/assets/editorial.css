@@ -2371,3 +2371,5 @@ a:hover > .ed-ico--out, a:hover .ed-stack__go .ed-ico--out, a:hover .ed-row__go 
 .ed-tc--leader .ed-tc__y { display: none; }
 .ed-story__lead { max-width: 34ch; }
 .ed-sign--side { top: 46%; }
+.ed-tops__list li:not(:last-child)::after { color: var(--ash); opacity: 0.6; }
+.ed-talk__img picture { display: block; width: 100%; height: 100%; } .ed-talk__img picture img { object-position: 50% 20%; }

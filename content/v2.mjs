@@ -171,7 +171,7 @@ export default {
     ],
     talks: [
       { title: "Rethinking Design Leadership: What emerging markets can teach the world", event: "Extended Pack Collective, UK 2026" },
-      { title: "Beyond Visibility: Building a Personal Brand That Creates Opportunities", track: "Women in Technology", event: "WIMD Summit 2026" },
+      { title: "Beyond Visibility: Building a Personal Brand That Creates Opportunities", track: "Women in Technology", event: "WIMD Summit 2026", image: "/assets/press/headshots/06-green-suit" },
     ],
     formats: ["Keynotes", "Workshops", "Panels", "Guest lectures"],
   },
