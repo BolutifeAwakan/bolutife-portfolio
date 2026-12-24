@@ -2503,3 +2503,7 @@ a:hover > .ed-ico--out, a:hover .ed-stack__go .ed-ico--out, a:hover .ed-row__go 
 .ed-ico--down { width: 0.8em; height: 0.8em; }
 a:hover .ed-ico--down { transform: translateY(2px); }
 @media (min-width: 801px) { .ed-press__dl { margin-bottom: 56px; } }
+/* Section headings sit one step above titles (H2), so a section never reads at the same size as
+   the project or venture names inside it. Scale: Display > H1 page title > Section > H2 > H3 > H4. */
+:root { --t-section: clamp(64px, 10.5vw, 180px); }
+.ed-fit--left, .ed-side__h .ed-fit, .ed-side__top .ed-side__h .ed-fit { font-size: var(--t-section); }
