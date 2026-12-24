@@ -2471,10 +2471,19 @@ a:hover > .ed-ico--out, a:hover .ed-stack__go .ed-ico--out, a:hover .ed-row__go 
 .ed-press__foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 12px; }
 .ed-press__foot .ed-press__credit { margin: 0; }
 .ed-reel__nav { display: flex; gap: 8px; }
-.ed-reel__b { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line-strong, rgba(236, 228, 216, 0.22)); background: none; color: var(--bone); cursor: pointer; transition: border-color 0.2s, opacity 0.2s; }
-.ed-reel__b .ed-ico { width: 14px; height: 10px; margin: 0; }
-.ed-reel__b:hover:not(:disabled) { border-color: var(--bone); }
-.ed-reel__b:disabled { opacity: 0.3; cursor: default; }
+.ed-reel__nav .ed-scroll-btn .ed-ico { width: 16px; height: 12px; margin: 0; }
 @media (max-width: 800px) { .ed-press__shots ul { display: flex; } }
 /* Row titles use the full title column, so short headlines sit on one line */
 .ed-row__t { max-width: none; }
+/* Topics: only the active topic's line shows */
+.ed-tops__cap > span[hidden] { display: none; }
+/* Type scale audit, pass 2: every remaining size snapped to a level.
+   Statement  the big sentence (home intro, What I believe)
+   Intro      the sentence that opens a page (home hero line, About lead, a project's intro) */
+:root { --t-statement: min(clamp(30px, 4.6vw, 80px), 6.6svh); --t-intro: clamp(22px, 2.3vw, 36px); }
+.ed-quote-big blockquote p { font-size: var(--t-statement); }
+.ed-hero__head, .ed-case__intro p, .ed-story__lead { font-size: var(--t-intro); }
+.ed-om__t, .ed-side--duo .ed-om__t { font-size: var(--t-h3); }
+.ed-tc__t, .ed-tc--still .ed-tc__t, .ed-tc--leader .ed-tc__t { font-size: var(--t-h3); }
+.ed-tops__t { font-size: var(--t-h3); }
+.ed-foot__mail a { font-size: var(--t-h4); }
