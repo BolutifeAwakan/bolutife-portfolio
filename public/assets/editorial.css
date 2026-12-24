@@ -1552,7 +1552,7 @@ html[data-theme="light"] .ed-om__wash img { filter: blur(70px) saturate(1.2) bri
 @media (max-width: 800px) { .ed-om__b { flex-direction: column; align-items: flex-start; gap: 6px; } }
 
 /* ---------- Typesetting: no lonely last words ---------- */
-p, li, figcaption, blockquote, dd, .ed-dp__s, .ed-vc__s, .ed-do__s { text-wrap: pretty; }
+p, li, figcaption, blockquote, dd, dt, label, small, h5, h6, .ed-dp__s, .ed-vc__s, .ed-do__s { text-wrap: balance; }
 h1, h2, h3, h4 { text-wrap: balance; }
 .ed-fit { text-wrap: nowrap; }
 .ed-fit--left { text-wrap: balance; }
@@ -2217,9 +2217,9 @@ a:hover > .ed-ico--out, a:hover .ed-stack__go .ed-ico--out, a:hover .ed-row__go 
 /* Typesetting, site-wide: every short text (titles, lines, captions, list items, card copy) is
    balanced so no line runs long over a short one; long reading text keeps its natural measure
    and only avoids a lone word on the last line. */
-:where(h1, h2, h3, h4, h5, h6, p, li, figcaption, blockquote, dt, dd, label, legend, small, .ed-path__text) { text-wrap: balance; }
-:where(.ed-story__body, .ed-case__body, .ed-case__text, .ed-talk__body, .ed-bookf__text, .ed-bookhero__text, .ed-article, .ed-prose) :where(p, li) { text-wrap: pretty; }
-.ed-path__y { margin-left: 0.9em; color: var(--ash); font-variant-numeric: tabular-nums; }
+.ed-story__body p, .ed-case__body p, .ed-case__body li, .ed-case__text p, .ed-talk__body p, .ed-bookf__text p, .ed-bookhero__text p, .ed-article p, .ed-article li, .ed-prose p, .ed-prose li { text-wrap: pretty; }
+.ed-article .ed-article__s { text-wrap: balance; }
+.ed-path__n { font-variant-numeric: tabular-nums; }
 .ed-quote-big blockquote p { max-width: none; text-wrap: balance; }
 
 /* About pass, second design (?pass=2): a printed bone card. A woven band at the top takes its

@@ -77,7 +77,7 @@ export default {
 
   // Dates follow her roles list (her CV order of 31 Oct 2026).
   path: [
-    { when: "Before design", years: "", text: "Studied food technology, sang and played instruments, and taught myself graphic design." },
+    { when: "Before design", years: "Before 2016", text: "Studied food technology, sang and played instruments, and taught myself graphic design." },
     { when: "Music and entertainment", years: "2016 to 2020", text: "Started at Showgear and Make Music Lagos, working with Mavin and artists including Johnny Drille, Chike, Di'Ja and Waje." },
     { when: "Technology", years: "2020 to 2025", text: "Brand designer at MSports, then brand systems at Terragon, Traction and Interswitch, and creative direction for Capex Funds in the US." },
     { when: "Health tech", years: "2024", text: "Head of Design at Neo Health, a US health tech company." },
