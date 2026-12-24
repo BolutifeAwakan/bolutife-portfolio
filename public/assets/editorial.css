@@ -2221,4 +2221,41 @@ a:hover > .ed-ico--out, a:hover .ed-stack__go .ed-ico--out, a:hover .ed-row__go 
 :where(.ed-story__body, .ed-case__body, .ed-case__text, .ed-talk__body, .ed-bookf__text, .ed-bookhero__text, .ed-article, .ed-prose) :where(p, li) { text-wrap: pretty; }
 .ed-path__y { margin-left: 0.9em; color: var(--ash); font-variant-numeric: tabular-nums; }
 .ed-quote-big blockquote p { max-width: none; text-wrap: balance; }
-.ed-quote-big blockquote p { font-size: clamp(40px, 6.3vw, 120px); line-height: 0.98; }
+
+/* About pass, second design (?pass=2): a printed bone card. A woven band at the top takes its
+   stripes from the patchwork top in the portrait; the cut-out portrait stands in front of it;
+   the name runs up the left edge; a kinegram patch and a gloss laminate catch the light. The
+   strap is plain violet webbing, with nothing printed on it. */
+.ed-badge--b .ed-badge__strap { background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.28) 0 1.5px, transparent 1.5px calc(100% - 1.5px), rgba(0, 0, 0, 0.28) calc(100% - 1.5px)),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(0deg, #5354e6 0 1px, #4445d2 1px 2px); }
+.ed-badge--b .ed-badge__face--front { background: #eee7da; color: #111; }
+.ed-badge__weave { position: absolute; left: 0; right: 0; top: 0; height: 31%; background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.1) 0 1px, transparent 1px 3px),
+    linear-gradient(90deg, #8b0738 0 6%, #e9c14b 6% 8%, #2a3367 8% 15%, #c8bbc7 15% 17%, #ba6939 17% 24%, #121318 24% 26%, #3f7a3a 26% 33%, #e9c14b 33% 34.5%, #8b0738 34.5% 41%, #c8bbc7 41% 45%, #2a3367 45% 52%, #ba6939 52% 54%, #93001e 54% 61%, #121318 61% 62.5%, #b08b56 62.5% 69%, #3f7a3a 69% 72%, #2a3367 72% 79%, #e9c14b 79% 81%, #8b0738 81% 88%, #c8bbc7 88% 90%, #ba6939 90% 96%, #121318 96% 100%); }
+.ed-badge__weave::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 22%; background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.18)); }
+.ed-badge__cut { position: absolute; z-index: 1; right: -16%; bottom: 13%; height: 80%; aspect-ratio: 1280 / 1590; pointer-events: none; }
+.ed-badge__cut img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(-6px 10px 14px rgba(0, 0, 0, 0.22)); }
+.ed-badge .ed-badge__vname { position: absolute; z-index: 2; left: 6cqw; bottom: 21cqw; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; font: 800 14.2cqw/0.82 var(--display); font-stretch: 62%; letter-spacing: -0.01em; text-transform: uppercase; color: #111; }
+.ed-badge .ed-badge__vname span:last-child { color: transparent; background: linear-gradient(10deg, #3f40d6 0%, #6d6eff 35%, #cfcfff 48%, #6d6eff 60%, #3f40d6 100%); background-size: 100% 260%; background-position: 0 calc(110% - var(--my)); -webkit-background-clip: text; background-clip: text; }
+.ed-badge--b .ed-badge__foot { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 13cqw; display: flex; align-items: center; justify-content: space-between; gap: 3cqw; padding: 0 6cqw; border: 0; background: #111; color: #eee7da; font: 600 3.1cqw/1.2 var(--display); letter-spacing: 0.01em; text-transform: none; }
+.ed-badge--b .ed-badge__foot span:last-child { font-weight: 700; font-size: 2.8cqw; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; }
+.ed-badge--b .ed-badge__foot i { font-style: normal; color: #8f90ff; }
+.ed-badge__kine { position: absolute; z-index: 2; right: 6cqw; bottom: 18cqw; width: 14cqw; aspect-ratio: 1; border-radius: 1.6cqw; background: conic-gradient(from calc(var(--rot, 0) * 1deg + 40deg), #ff9fd4, #9fd8ff, #b9ffb3, #fff2a3, #c9a9ff, #ff9fd4); opacity: 0.85; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+  -webkit-mask: url("/assets/badge/rosette.svg") center / 92% no-repeat, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: url("/assets/badge/rosette.svg") center / 92% no-repeat, linear-gradient(#000 0 0); mask-composite: exclude; }
+.ed-badge__gloss { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(calc(105deg + (var(--mx) - 50%) * 0.3), transparent calc(var(--mx) - 22%), rgba(255, 255, 255, 0.34) var(--mx), transparent calc(var(--mx) + 22%)), radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.22), transparent 40%); mix-blend-mode: soft-light; }
+.ed-badge--b .ed-badge__face--front .ed-badge__edge { background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.95), rgba(0, 0, 0, 0.2) 55%); }
+.ed-badge--b .ed-badge__face--front::after { content: none; }
+.ed-badge--b .ed-badge__face--front::before { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25), 0 0 0 2.5px rgba(255, 255, 255, 0.35); }
+/* its back is the reverse of the first design's: violet foil on black */
+.ed-badge--b .ed-badge__face--back { background: radial-gradient(120% 70% at 50% 34%, #16171a 0%, #08090a 70%); color: #efe7db; }
+.ed-badge--b .ed-badge__note span { color: rgba(239, 231, 219, 0.6); }
+.ed-badge--b .ed-badge__note span:first-child { color: #8f90ff; }
+.ed-badge--b .ed-badge__note b { color: #efe7db; }
+.ed-badge--b .ed-badge__code { filter: invert(1); opacity: 0.8; }
+.ed-badge--b .ed-badge__face--back .ed-badge__edge { background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.08) 50%); }
+.ed-badge--b .ed-badge__face--back::before { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 0 0 2.5px rgba(0, 0, 0, 0.35); }
+.ed-badge__cut { bottom: calc(13cqw - 1px); height: 79%; }
+.ed-badge__cut img { filter: none; }
+.ed-badge .ed-badge__vname { bottom: 18cqw; font-size: 12.6cqw; }
