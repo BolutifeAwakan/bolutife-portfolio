@@ -50,7 +50,7 @@ for (const dir of ["brand-book", "personal-editorial", "the-book"]) {
     ok(/<h1[\s>]/.test(out.html), `${dir} ${p} has no h1`);
     ok(out.html.includes('href="#main"'), `${dir} ${p} has no skip link`);
     ok(out.html.includes('name="robots" content="noindex'), `${dir} ${p} preview is indexable`);
-    ok(out.html.includes(`rel="canonical" href="https://www.bolutifeawakan.com${p}"`), `${dir} ${p} canonical is wrong`);
+    ok(out.html.includes(`rel="canonical" href="https://bolutifeawakan.com${p}"`), `${dir} ${p} canonical is wrong`);
     const imgs = out.html.match(/<img [^>]*>/g) || [];
     ok(imgs.every((t) => / alt="/.test(t)), `${dir} ${p} has an image without alt`);
     // links inside a preview stay inside it
@@ -90,7 +90,7 @@ console.log("4. Assignment is sticky, split as configured, and reset by a new te
   let book = 0;
   for (let i = 0; i < 10000; i++) if (resolve({}, { ...cfg, splitBook: 30 }).direction === "book") book++;
   ok(book > 2700 && book < 3300, `30% split gave ${book / 100}%`);
-  ok(config({}).enabled === false && config({}).defaultDirection === "legacy", "defaults: test off, current site");
+  ok(config({}).enabled === false && config({}).defaultDirection === "editorial", "defaults: test off, new site");
 }
 
 console.log("5. The experiment, when on, serves private pages to everyone");
