@@ -73,7 +73,7 @@ export default {
     headshotsUrl: "",
     pressKitUrl: "",
 
-    email: "hello@bolutifeawakan.com",
+    email: "bolutife@designleverinc.com",
     locations: ["Lagos, Nigeria", "London, UK"],
     socials: [
       { label: "YouTube", url: "https://www.youtube.com/@BolutifeAwakan" },
