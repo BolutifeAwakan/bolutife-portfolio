@@ -2455,3 +2455,7 @@ a:hover > .ed-ico--out, a:hover .ed-stack__go .ed-ico--out, a:hover .ed-row__go 
 @media (max-width: 800px) { .ed-stack__t { font-size: var(--t-h2); } }
 .ed-looks__sheet { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 @media (max-width: 800px) { .ed-looks__sheet { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Topics: each topic's line sits on two balanced lines beside the list */
+.ed-tops__cap { max-width: none; }
+.ed-tops__cap > span { display: block; text-wrap: balance; }
+@media (min-width: 801px) { .ed-tops { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
