@@ -2453,3 +2453,5 @@ a:hover > .ed-ico--out, a:hover .ed-stack__go .ed-ico--out, a:hover .ed-row__go 
 .ed-next__t, .ed-next__t--note { font: 800 var(--t-h2)/0.86 var(--display); font-stretch: 62%; text-transform: uppercase; letter-spacing: -0.01em; }
 .ed-path__when { font-size: var(--t-h4); }
 @media (max-width: 800px) { .ed-stack__t { font-size: var(--t-h2); } }
+.ed-looks__sheet { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+@media (max-width: 800px) { .ed-looks__sheet { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

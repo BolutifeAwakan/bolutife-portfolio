@@ -191,7 +191,7 @@ export default {
         // The big picture beside the list: her own photos and video stills, from her archive.
         preview: "/assets/side/fashion-suit", previewAlt: "Bolutife in a striped suit, studio portrait",
         body: "Dressing is how I tell my own story.",
-        gallery: ["fla-look", "garden-sun", "steps-smile", "lawn-stand", "arch-white", "textile-dark", "lawn-crouch", "arch-mono", "doorway-dark"],
+        gallery: ["fla-look", "look-cream", "textile-dark", "look-green-coat", "look-vest", "look-pinstripe"],
       },
       {
         title: "Music", format: "playlist",
