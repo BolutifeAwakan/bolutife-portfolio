@@ -283,20 +283,20 @@ export default {
   shopIntro: "Books and resources built from the things I've learned about branding, design, and the business of creative work.",
   // Her Connectr page for booking calls. Every "Book a call" goes straight there once set.
   bookingUrl: "https://conectr.me/bolutifeawakan",
-  // Roles in the order of her CV (her list, 31 Oct 2026). Countries from her CV.
+  // Roles, newest first; dates as she corrected them on 24 Dec 2026. Countries from her CV.
   roles: [
     { org: "Risevest", role: "Group Design Lead", period: "2026 - Now", country: "Nigeria" },
-    { org: "Neo Health", role: "Head of Design", period: "2024", country: "US" },
-    { org: "Capex Funds", role: "Creative Director", period: "2021 - 2023", country: "US" },
-    { org: "Interswitch Group", role: "Senior Brand Designer", period: "2024 - 2025", country: "Nigeria" },
-    { org: "Traction Apps", role: "Brand & Creatives Manager", period: "2022 - 2024", country: "Nigeria" },
-    { org: "Terragon Group", role: "Senior Brand & Marketing Designer", period: "2021 - 2022", country: "Nigeria" },
+    { org: "Neo Health", role: "Head of Design", period: "2025", country: "US" },
+    { org: "Capex Funds", role: "Creative Director", period: "2024", country: "US" },
+    { org: "Interswitch Group", role: "Senior Brand Designer", period: "2024", country: "Nigeria" },
+    { org: "Traction Apps", role: "Brand & Creatives Manager", period: "2020 - 2024", country: "Nigeria" },
+    { org: "Terragon Group", role: "Senior Brand & Marketing Designer", period: "2021", country: "Nigeria" },
     { org: "MSports Limited", role: "Brand Designer", period: "2020", country: "West Africa" },
     { org: "Showgear Limited", role: "Creative Designer", period: "2016 - 2020", country: "Nigeria" },
   ],
 
   // Added to the top of Recognition.
-  awardsLatest: [{ title: "Exponential Design Leader", org: "", year: "2026" }],
+  awardsLatest: [{ title: "DLX Exponential Design Leader", org: "", year: "2026", preview: "/assets/photos/fla-look-640.jpg" }],
 
   // Press and speaking downloads on Thoughts. Each asks for a name and email first.
   // Talks given, with photos from the 2026 press kit.
@@ -322,8 +322,12 @@ export default {
   // The online press kit (About and Thoughts): her short bio from the 2026 press kit, and the
   // professional headshots from Drive "Press kit 2026 / Headshots" (photos by Abdulmatin Jimoh).
   pressBio: "Bolutife Awakan is a Nigerian design leader and entrepreneur working where design, business and inclusive growth meet. She builds the leadership systems that help African organisations make design commercially valuable, and the learning pathways that help more African women participate in the technology economy.",
-  pressPhotoCredit: "Photos by Abdulmatin Jimoh",
+  pressPhotoCredit: "Taupe-background portraits by Abdulmatin Jimoh",
   pressHeadshots: [
+    { key: "05-green-suit-seated", alt: "Bolutife Awakan in a green suit, seated at a table" },
+    { key: "06-green-suit", alt: "Bolutife Awakan in a green suit, hand at her chin" },
+    { key: "07-striped-suit", alt: "Bolutife Awakan in a striped suit and tie, close portrait" },
+    { key: "08-camel-coat", alt: "Bolutife Awakan in a green suit and camel coat against red" },
     { key: "01-portrait", alt: "Bolutife Awakan, head and shoulders, in a white shirt and black waistcoat" },
     { key: "02-arms-folded", alt: "Bolutife Awakan with arms folded, smiling" },
     { key: "03-seated", alt: "Bolutife Awakan seated at a table, hand at her chin" },
@@ -331,7 +335,7 @@ export default {
   ],
   downloads: [
     { key: "press-kit", title: "Press kit", note: "Bio, photos and talk topics in one PDF.", file: "/assets/press/bolutife-awakan-press-kit-2026.pdf" },
-    { key: "headshots", title: "All headshots", note: "Four portraits from the 2025 shoot, high resolution.", file: "/assets/press/bolutife-awakan-headshots.zip" },
+    { key: "headshots", title: "All headshots", note: "Eight portraits, high resolution.", file: "/assets/press/bolutife-awakan-headshots.zip" },
     { key: "cv", title: "Request CV", href: "/contact?about=cv" },
   ],
 

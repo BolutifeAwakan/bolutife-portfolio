@@ -752,8 +752,8 @@
         card.style.setProperty("--my", `${(Math.max(-0.2, Math.min(1.2, v)) * 100).toFixed(1)}%`);
         card.style.setProperty("--rot", (u * 360).toFixed(1));
         const near = u > -0.25 && u < 1.25 && v > -0.15 && v < 1.15;
-        card.style.setProperty("--ty", near ? `${((Math.max(0, Math.min(1, u)) - 0.5) * 16).toFixed(2)}deg` : "0deg");
-        card.style.setProperty("--tx", near ? `${((0.5 - Math.max(0, Math.min(1, v))) * 10).toFixed(2)}deg` : "0deg");
+        card.style.setProperty("--ty", near ? `${((Math.max(0, Math.min(1, u)) - 0.5) * 8).toFixed(2)}deg` : "0deg");
+        card.style.setProperty("--tx", near ? `${((0.5 - Math.max(0, Math.min(1, v))) * 5).toFixed(2)}deg` : "0deg");
       }, { passive: true });
       sec.addEventListener("pointerleave", () => { card.style.setProperty("--tx", "0deg"); card.style.setProperty("--ty", "0deg"); });
     }

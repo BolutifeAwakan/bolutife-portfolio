@@ -2309,3 +2309,46 @@ a:hover > .ed-ico--out, a:hover .ed-stack__go .ed-ico--out, a:hover .ed-row__go 
 @media (hover: none) { .ed-press__shots a span { opacity: 1; transform: none; } }
 .ed-press__credit { margin-top: 12px; font: 500 var(--t-meta)/1.4 var(--display); color: var(--ash); }
 @media (max-width: 800px) { .ed-press__grid { grid-template-columns: 1fr; } .ed-press__shots ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ed-story__lead { max-width: none; }
+
+/* About pass, current: an A6 event badge (105 x 148mm), square cut. Her professional headshot runs
+   full bleed, as shot; the name and details sit at the foot on one shared left edge, the roles and
+   cities on one baseline. The strap is sewn through the slot: it runs down the front of the card
+   and into the slot, where its fold shows through. */
+.ed-badge--c .ed-badge__card { aspect-ratio: 105 / 148; }
+.ed-badge--c .ed-badge__face, .ed-badge--c .ed-badge__shadow, .ed-badge--c .ed-badge__edge { border-radius: 0; }
+.ed-badge--c .ed-badge__face--front { background: #2a2622; }
+.ed-badge--c .ed-badge__hook { display: none; }
+.ed-badge--c .ed-badge__strap { z-index: 3; margin-bottom: calc(-1 * 148 / 105 * 39.5 / 856 * 100cqw); box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35); }
+.ed-badge--c .ed-badge__strap::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 9px; background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.55)); }
+.ed-badge--c .ed-badge__slotfill { background: linear-gradient(90deg, transparent calc(50% - 13px), #55585d calc(50% - 13px), #6c6f74 50%, #55585d calc(50% + 13px), transparent calc(50% + 13px)), radial-gradient(100% 140% at 50% 0%, #000, #141416); background-size: 100% 100%, 100% 100%; background-position: 0 0, 0 0; }
+.ed-badge--c .ed-badge__pic { position: absolute; inset: 0; width: auto; aspect-ratio: auto; }
+.ed-badge--c .ed-badge__pic::after { height: 46%; background: linear-gradient(180deg, rgba(12, 11, 10, 0), rgba(12, 11, 10, 0.72) 55%, rgba(12, 11, 10, 0.92)); }
+.ed-badge--c .ed-badge__pic img { object-position: 50% 30%; }
+.ed-badge__id2 { position: absolute; z-index: 2; left: 6.4cqw; right: 6.4cqw; bottom: 6.4cqw; display: block; }
+.ed-badge--c .ed-badge__nm { position: static; display: block; font: 800 15.6cqw/0.84 var(--display); font-stretch: 62%; letter-spacing: -0.012em; text-transform: uppercase; color: #f2ece2; }
+.ed-badge--c .ed-badge__nm span { display: block; }
+.ed-badge--c .ed-badge__nm span:last-child { color: #f2ece2; }
+.ed-badge__meta { display: flex; justify-content: space-between; align-items: baseline; gap: 3cqw; margin-top: 4.2cqw; padding-top: 3.2cqw; border-top: 1px solid rgba(242, 236, 226, 0.28); font: 500 3.3cqw/1.2 var(--display); letter-spacing: 0.005em; color: rgba(242, 236, 226, 0.82); }
+.ed-badge__meta span:last-child { white-space: nowrap; }
+.ed-badge--c .ed-badge__face--front::before { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18), 0 0 0 2.5px rgba(0, 0, 0, 0.35); }
+@media (max-width: 800px) { .ed-about-hero:has(.ed-badge--c) { padding-top: calc(56vw * 1.41 + 120px); } }
+/* Films preview: her own still in letterbox, the film as the credit */
+.ed-tc--still { place-items: end start; background: #000; }
+.ed-tc__still { position: absolute; left: 0; right: 0; top: 13%; bottom: 13%; overflow: hidden; }
+.ed-tc__still picture, .ed-tc__still img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; filter: saturate(0.9) contrast(1.05); }
+.ed-tc__still::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.75)); }
+.ed-tc--still .ed-tc__in { justify-items: start; gap: 10px; padding: 0 8% calc(13% + 7%); text-align: left; }
+.ed-tc--still .ed-tc__t { font-size: clamp(40px, 4.6vw, 80px); }
+.ed-tc--still .ed-tc__by { color: rgba(243, 239, 230, 0.75); }
+.ed-tc--still .ed-tc__y { color: rgba(243, 239, 230, 0.55); }
+/* On the side: the heading on two lines, the off-duty sign written into the space after "side" */
+.ed-side__h .ed-side__l2 { display: block; }
+.ed-side__top .ed-side__h .ed-fit { font-size: clamp(72px, 11vw, 190px); line-height: 0.84; }
+.ed-sign--side { left: calc(100% + 0.18em); top: auto; bottom: 0.14em; font-size: 0.42em; transform: rotate(-6deg); transform-origin: 0 100%; }
+.ed-side--duo .ed-side__top { align-items: end; }
+.ed-side--duo .ed-side__top .ed-side__h { grid-column: 1; }
+.ed-side--duo .ed-side__aside { grid-column: 2; padding-bottom: 0.6em; }
+@media (max-width: 800px) { .ed-side--duo .ed-side__aside { grid-column: 1; padding-bottom: 0; } }
+.ed-tc__still picture, .ed-tc__still img { object-position: 50% 40%; }
+@media (max-width: 800px) { .ed-badge--c .ed-badge__strap { height: calc(96px + 400px); } .ed-about-hero:has(.ed-badge--c) { padding-top: calc(96px + 56vw * 1.41 + 48px); } }
