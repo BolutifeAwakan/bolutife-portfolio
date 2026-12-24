@@ -323,19 +323,20 @@ export default {
   // professional headshots from Drive "Press kit 2026 / Headshots" (photos by Abdulmatin Jimoh).
   pressBio: "Bolutife Awakan is a Nigerian design leader and entrepreneur working where design, business and inclusive growth meet. She builds the leadership systems that help African organisations make design commercially valuable, and the learning pathways that help more African women participate in the technology economy.",
   pressPhotoCredit: "Taupe-background portraits by Abdulmatin Jimoh",
+  // The first four show on the page; all eight are in the download.
   pressHeadshots: [
     { key: "05-green-suit-seated", alt: "Bolutife Awakan in a green suit, seated at a table" },
-    { key: "06-green-suit", alt: "Bolutife Awakan in a green suit, hand at her chin" },
     { key: "07-striped-suit", alt: "Bolutife Awakan in a striped suit and tie, close portrait" },
-    { key: "08-camel-coat", alt: "Bolutife Awakan in a green suit and camel coat against red" },
     { key: "01-portrait", alt: "Bolutife Awakan, head and shoulders, in a white shirt and black waistcoat" },
     { key: "02-arms-folded", alt: "Bolutife Awakan with arms folded, smiling" },
+    { key: "06-green-suit", alt: "Bolutife Awakan in a green suit, hand at her chin" },
+    { key: "08-camel-coat", alt: "Bolutife Awakan in a green suit and camel coat against red" },
     { key: "03-seated", alt: "Bolutife Awakan seated at a table, hand at her chin" },
     { key: "04-laughing", alt: "Bolutife Awakan laughing" },
   ],
   downloads: [
     { key: "press-kit", title: "Press kit", note: "Bio, photos and talk topics in one PDF.", file: "/assets/press/bolutife-awakan-press-kit-2026.pdf" },
-    { key: "headshots", title: "All headshots", note: "Eight portraits, high resolution.", file: "/assets/press/bolutife-awakan-headshots.zip" },
+    { key: "headshots", title: "All 8 headshots", note: "Eight portraits, high resolution.", file: "/assets/press/bolutife-awakan-headshots.zip" },
     { key: "cv", title: "Request CV", href: "/contact?about=cv" },
   ],
 
