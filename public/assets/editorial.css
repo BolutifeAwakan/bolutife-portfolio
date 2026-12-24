@@ -2422,3 +2422,4 @@ a:hover > .ed-ico--out, a:hover .ed-stack__go .ed-ico--out, a:hover .ed-row__go 
 /* Home intro: the statement keeps its wide text box; the picture is a whole square beside it */
 .ed-intro__pin { column-gap: calc(var(--rg) * 2); }
 .ed-intro__stage { align-self: start; width: min(34vw, 64svh); height: auto; aspect-ratio: 1 / 1; }
+.ed-intro--story .ed-intro__p { text-wrap: balance; }
