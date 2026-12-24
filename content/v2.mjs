@@ -75,12 +75,12 @@ export default {
 
   venturesIntro: "Some of the ideas I care about have become businesses of their own.",
 
-  // Dates follow her roles list (her CV order of 31 Oct 2026).
+  // Her own telling of the path (24 Dec 2026): a story, not a copy of the CV sections.
   path: [
     { when: "Before design", years: "Before 2016", text: "Studied food technology, sang and played instruments, and taught myself graphic design." },
     { when: "Music and entertainment", years: "2016 to 2020", text: "Started at Showgear and Make Music Lagos, working with Mavin and artists including Johnny Drille, Chike, Di'Ja and Waje." },
-    { when: "Technology", years: "2020 to 2025", text: "Brand designer at MSports, then brand systems at Terragon, Traction and Interswitch, and creative direction for Capex Funds in the US." },
-    { when: "Health tech", years: "2024", text: "Head of Design at Neo Health, a US health tech company." },
+    { when: "Technology", years: "2020 to 2024", text: "Brand designer at MSports, then brand systems at Terragon and Interswitch." },
+    { when: "Managing design", years: "2024 to 2026", text: "Design Manager at Traction, Creative Director at Capex Funds in the US, and Head of Design at Neo Health, a US health tech company." },
     { when: "Learning to lead", years: "2023 to 2026", text: "An MBA in 2023, then Future London Academy's Design Leaders programme, graduating in 2026." },
     { when: "Now", years: "2026", text: "Group Design Lead at Risevest, building Design Lever and Lilac Africa, and mentoring designers across 15 countries." },
   ],
