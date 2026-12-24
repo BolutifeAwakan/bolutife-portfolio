@@ -2259,3 +2259,4 @@ a:hover > .ed-ico--out, a:hover .ed-stack__go .ed-ico--out, a:hover .ed-row__go 
 .ed-badge__cut { bottom: calc(13cqw - 1px); height: 79%; }
 .ed-badge__cut img { filter: none; }
 .ed-badge .ed-badge__vname { bottom: 18cqw; font-size: 12.6cqw; }
+.ed-quote-big blockquote p::before, .ed-quote-big blockquote p::after { color: var(--ash); }
