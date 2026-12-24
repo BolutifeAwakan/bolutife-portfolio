@@ -2435,3 +2435,21 @@ a:hover > .ed-ico--out, a:hover .ed-stack__go .ed-ico--out, a:hover .ed-row__go 
 .ed-vc__a:hover .ed-card__go, .ed-vc__a:focus-visible .ed-card__go, .ed-grid a:hover .ed-card__go, .ed-grid a:focus-visible .ed-card__go { background-size: 100% 2px; }
 /* Home intro: the picture fills the rest of the row to the page's right edge */
 @media (min-width: 1101px) { .ed-intro__stage { width: min(100%, 80svh); justify-self: end; } }
+
+/* ================= Type scale: one system for the whole site =================
+   Display  fitted to the page width: the name on the home page, and "Say hello"
+   H1       page titles (Work, Experiments, Ventures, Thoughts, Notes, About, a project's name)
+   H2       section headings, the next project or note, a note's title
+   H3       titles under a picture (ventures, books, talks, notes heading, email sign-up)
+   H4       titles in lists (rows, roles, path phases, case and note subheads)
+   Lead / Body / Small / Meta for running text and labels. */
+:root { --t-h1: clamp(64px, 18.5vw, 400px); }
+.ed-fit--h1 { font-size: var(--t-h1); white-space: nowrap; }
+.ed-work { padding-top: var(--sec); }
+.ed-work .ed-split { margin-bottom: var(--block); }
+.ed-side__h .ed-fit, .ed-side__top .ed-side__h .ed-fit { font-size: var(--t-h2); line-height: 0.84; }
+.ed-case__t { font-size: var(--t-h1); text-wrap: balance; }
+.ed-article__t { font-size: var(--t-h2); }
+.ed-next__t, .ed-next__t--note { font: 800 var(--t-h2)/0.86 var(--display); font-stretch: 62%; text-transform: uppercase; letter-spacing: -0.01em; }
+.ed-path__when { font-size: var(--t-h4); }
+@media (max-width: 800px) { .ed-stack__t { font-size: var(--t-h2); } }
