@@ -2525,9 +2525,7 @@ a:hover .ed-ico--down { transform: translateY(2px); }
 /* Back links always sit above the big title beneath them, so they can be clicked */
 .ed-label:has(.ed-back), .ed-back { position: relative; z-index: 3; }
 /* Phones and tablets: the header tucks away while reading down, returns on scroll up (no bar behind it) */
-.ed-head { transition: transform 0.35s cubic-bezier(.2,.7,.2,1); }
-.ed-head.is-tucked { transform: translateY(-110%); }
-@media (prefers-reduced-motion: reduce) { .ed-head { transition: none; } }
+
 /* On the side: one line on phones, at the same size as every other section heading */
 @media (max-width: 800px) {
   .ed-side__h .ed-side__l2 { display: inline; }
@@ -2564,3 +2562,29 @@ a:hover .ed-ico--down { transform: translateY(2px); }
 /* City codes sit on the same bottom line as the role */
 .ed-badge__id2--codes { grid-template-areas: "nm codes" "role codes"; }
 .ed-badge .ed-badge__id2--codes .ed-badge__codes { align-self: end; padding-bottom: 0.2cqw; }
+
+/* ---- Phones and tablets, round 2 ---- */
+@media (max-width: 1100px) {
+  /* Header: after a little scroll only a small Menu pill stays, top right. No bar. */
+  .ed-head > .ed-head__brand, .ed-head__end > .ed-theme { transition: opacity 0.25s; }
+  .ed-head.is-compact { mix-blend-mode: normal; }
+  .ed-head.is-compact > .ed-head__brand, .ed-head.is-compact .ed-head__end > .ed-theme { opacity: 0; pointer-events: none; }
+  .ed-head__menu { transition: background-color 0.25s, padding 0.25s, color 0.25s; border-radius: 999px; }
+  .ed-head.is-compact .ed-head__menu { background: var(--bone); color: var(--night); padding: 9px 16px; margin: -6px -4px 0 0; box-shadow: 0 2px 14px rgba(0, 0, 0, 0.25); }
+  /* Ventures page cards: label, name, line and link stacked, nothing squeezed */
+  .ed-vstack .ed-stack__band, .ed-stack__band { grid-template-columns: 1fr; grid-template-areas: "meta" "t" "s" "go"; gap: 12px; }
+  .ed-vstack .ed-stack__s, .ed-stack__s { max-width: 46ch; }
+  .ed-stack__go { justify-self: start; }
+}
+/* Talk cards: programme and title only; titles use the card's width (3 lines at most) */
+.ed-talk__t, .ed-talks--scroll .ed-talk__t, .ed-talks--three .ed-talk__t { max-width: none; text-wrap: balance; }
+@media (max-width: 800px) {
+  /* Home hero line: three lines, not four */
+  .ed-hero__head { max-width: 27ch; font-size: clamp(22px, 6.2vw, 28px); }
+  /* Topics: tap a topic to bring it forward; its line shows under the list without repeating the name or a rule */
+  .ed-tops__side { border-top: 0; padding-top: 0; }
+  .ed-tops__name { display: none; }
+  .ed-tops { row-gap: 20px; }
+  .ed-speak__cta { margin-bottom: 40px; }
+}
+@media (max-width: 800px) { .ed-talks--scroll { grid-auto-columns: 88%; } }

@@ -226,22 +226,14 @@
     addEventListener("resize", () => { if (!menu.hidden && innerWidth > 1100) set(false); });
   }
 
-  // Phones and tablets: the header steps out of the way while you read down the page and comes
-  // back the moment you scroll up, so its words never sit on top of the text.
+  // Phones and tablets: once you scroll, the header shrinks to a small Menu button in the corner,
+  // so it never sits on the text but the menu is always one tap away.
   const head = document.querySelector(".ed-head");
   if (head) {
-    const small = matchMedia("(max-width: 1100px)");
-    let lastY = scrollY, ticking = false;
-    const upd = () => {
-      ticking = false;
-      const y = scrollY;
-      const hide = small.matches && y > 120 && y > lastY + 4 && !root.classList.contains("ed-menu-open");
-      if (hide) head.classList.add("is-tucked");
-      else if (y < lastY - 4 || y <= 120 || !small.matches) head.classList.remove("is-tucked");
-      lastY = y;
-    };
-    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
-    head.addEventListener("focusin", () => head.classList.remove("is-tucked"));
+    let queuedH = false;
+    const updH = () => { queuedH = false; head.classList.toggle("is-compact", scrollY > 80); };
+    addEventListener("scroll", () => { if (!queuedH) { queuedH = true; requestAnimationFrame(updH); } }, { passive: true });
+    updH();
   }
 
   // Rows with a photo that follows the pointer. One floating picture for the page: pictures are
