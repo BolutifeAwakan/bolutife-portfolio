@@ -2560,3 +2560,4 @@ a:hover .ed-ico--down { transform: translateY(2px); }
 .ed-badge .ed-badge__id2--codes .ed-badge__codes { grid-area: codes; display: flex; flex-direction: column; align-items: flex-end; gap: 1.4cqw; padding-bottom: 1.2cqw; font: 800 6.2cqw/0.84 var(--display); font-stretch: 62%; letter-spacing: 0.04em; color: rgba(242, 236, 226, 0.7); }
 .ed-badge .ed-badge__id2--codes .ed-badge__codes > span { display: block; }
 .ed-badge__id2--codes .ed-badge__role { grid-area: role; margin-top: 4cqw; padding-top: 3cqw; border-top: 1px solid rgba(242, 236, 226, 0.28); font: 500 3.3cqw/1.2 var(--display); color: rgba(242, 236, 226, 0.84); white-space: nowrap; }
+.ed-badge__id2--codes .ed-badge__role { border-top: 0; padding-top: 0; margin-top: 3cqw; }
