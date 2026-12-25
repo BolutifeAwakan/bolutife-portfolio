@@ -2537,3 +2537,12 @@ a:hover .ed-ico--down { transform: translateY(2px); }
 .ed-path__text { font-size: var(--t-body); line-height: 1.55; }
 /* Counts beside On the side items: readable on phones, and not violet (no violet on type) */
 .ed-om__t sup { font-size: max(0.3em, 11px); top: 0.35em; color: var(--ash); }
+/* Pass, front: location over a hairline, then the name with the roles stacked beside it */
+.ed-badge__id2--grid { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "loc loc" "nm roles"; column-gap: 4.6cqw; align-items: end; }
+.ed-badge__id2--grid .ed-badge__loc { grid-area: loc; padding-bottom: 2.6cqw; margin-bottom: 3.4cqw; border-bottom: 1px solid rgba(242, 236, 226, 0.28); font: 600 3cqw/1 var(--display); letter-spacing: 0.04em; text-transform: uppercase; color: rgba(242, 236, 226, 0.78); }
+.ed-badge__id2--grid .ed-badge__nm { grid-area: nm; }
+.ed-badge__roles { grid-area: roles; display: flex; flex-direction: column; align-items: flex-end; gap: 0.9cqw; padding-bottom: 0.6cqw; font: 500 3.3cqw/1.15 var(--display); color: rgba(242, 236, 226, 0.86); text-align: right; white-space: nowrap; }
+.ed-badge .ed-badge__id2--grid .ed-badge__roles { display: flex; flex-direction: column; align-items: flex-end; }
+.ed-badge .ed-badge__id2--grid .ed-badge__roles > span { display: block; }
+/* Work page: the projects start right under the Case studies / Experiments links */
+.ed-work__links--page + .ed-work { padding-top: 0; }
