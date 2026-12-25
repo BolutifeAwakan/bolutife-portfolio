@@ -2596,3 +2596,12 @@ a:hover .ed-ico--down { transform: translateY(2px); }
   .ed-open + * { margin-top: 0 !important; padding-top: 0 !important; }
   .has-curtain .ed-open--curtain { min-height: 0; }
 }
+/* Topics on larger screens: the line beside the list starts where the third talk card starts above it */
+@media (min-width: 1360px) {
+  .ed-tops { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); column-gap: clamp(16px, 2vw, 28px); }
+}
+/* Ventures: like the other pages, the hero ends in black; the first picture starts below the fold */
+@media (min-width: 801px) {
+  .ed-open:has(+ .ed-vstack) { min-height: 100svh; }
+  .ed-open:has(.ed-open__h--sign) { min-height: calc(100svh - 72px); }
+}
