@@ -76,3 +76,14 @@ body.tws-page::after{display:none}
 /* Figma controls a little smaller */
 .tws .fg{width:29%}
 @media(max-width:760px){.tws .fg{left:auto;width:78%}}
+/* Slingshot key visual: smaller, in a simple browser window, with a countdown post beside it */
+.tws .tws-kv{align-items:flex-end;gap:2.6vw;padding:6vw 6.5vw}
+.tws .tws-win{flex:0 1 64%;min-width:0;overflow:hidden;border-radius:10px;background:#1b1c19;box-shadow:0 28px 50px -24px #170a1f80}
+.tws .tws-bar{display:flex;align-items:center;gap:7px;height:clamp(20px,2vw,30px);padding:0 clamp(10px,1vw,14px)}.tws .tws-bar i{width:clamp(7px,.6vw,9px);aspect-ratio:1;border-radius:50%;background:#ffffff38}
+.tws .tws-win img{width:100%}
+.tws .tws-post{flex:0 1 21%;min-width:0;width:21%;box-shadow:0 28px 50px -24px #170a1f80}
+/* Quieter reveals: the guide is simply there */
+.tws .guide img{clip-path:none;transition:none}
+/* Stickers a little smaller, same motion */
+.tws .stick img{width:clamp(96px,12vw,196px)}
+@media(max-width:760px){.tws .tws-kv{flex-wrap:wrap;justify-content:center;padding:8vw 6vw;gap:6vw}.tws .tws-win{flex-basis:100%;border-radius:8px}.tws .tws-post{flex-basis:56%;width:56%}.tws .stick img{width:80px}}
