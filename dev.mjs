@@ -6,7 +6,7 @@ import handler from "./api/render.js";
 import collect from "./api/collect.js";
 import lead from "./api/lead.js";
 
-const types = { ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".txt": "text/plain", ".ico": "image/x-icon" };
+const types = { ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".txt": "text/plain", ".ico": "image/x-icon", ".mp4": "video/mp4" };
 
 http
   .createServer(async (req, res) => {
