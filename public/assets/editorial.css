@@ -2561,3 +2561,6 @@ a:hover .ed-ico--down { transform: translateY(2px); }
 .ed-badge .ed-badge__id2--codes .ed-badge__codes > span { display: block; }
 .ed-badge__id2--codes .ed-badge__role { grid-area: role; margin-top: 4cqw; padding-top: 3cqw; border-top: 1px solid rgba(242, 236, 226, 0.28); font: 500 3.3cqw/1.2 var(--display); color: rgba(242, 236, 226, 0.84); white-space: nowrap; }
 .ed-badge__id2--codes .ed-badge__role { border-top: 0; padding-top: 0; margin-top: 3cqw; }
+/* City codes sit on the same bottom line as the role */
+.ed-badge__id2--codes { grid-template-areas: "nm codes" "role codes"; }
+.ed-badge .ed-badge__id2--codes .ed-badge__codes { align-self: end; padding-bottom: 0.2cqw; }
