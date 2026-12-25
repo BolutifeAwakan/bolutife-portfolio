@@ -226,6 +226,24 @@
     addEventListener("resize", () => { if (!menu.hidden && innerWidth > 1100) set(false); });
   }
 
+  // Phones and tablets: the header steps out of the way while you read down the page and comes
+  // back the moment you scroll up, so its words never sit on top of the text.
+  const head = document.querySelector(".ed-head");
+  if (head) {
+    const small = matchMedia("(max-width: 1100px)");
+    let lastY = scrollY, ticking = false;
+    const upd = () => {
+      ticking = false;
+      const y = scrollY;
+      const hide = small.matches && y > 120 && y > lastY + 4 && !root.classList.contains("ed-menu-open");
+      if (hide) head.classList.add("is-tucked");
+      else if (y < lastY - 4 || y <= 120 || !small.matches) head.classList.remove("is-tucked");
+      lastY = y;
+    };
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
+    head.addEventListener("focusin", () => head.classList.remove("is-tucked"));
+  }
+
   // Rows with a photo that follows the pointer. One floating picture for the page: pictures are
   // loaded ahead so a swap never shows a blank frame, and it only hides when the pointer leaves the
   // whole list (not between rows), so moving down a list never flickers.

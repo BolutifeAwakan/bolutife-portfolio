@@ -2524,3 +2524,16 @@ a:hover .ed-ico--down { transform: translateY(2px); }
 .ed-press__grid { column-gap: clamp(56px, 5vw, 88px); }
 /* Back links always sit above the big title beneath them, so they can be clicked */
 .ed-label:has(.ed-back), .ed-back { position: relative; z-index: 3; }
+/* Phones and tablets: the header tucks away while reading down, returns on scroll up (no bar behind it) */
+.ed-head { transition: transform 0.35s cubic-bezier(.2,.7,.2,1); }
+.ed-head.is-tucked { transform: translateY(-110%); }
+@media (prefers-reduced-motion: reduce) { .ed-head { transition: none; } }
+/* On the side: one line on phones, at the same size as every other section heading */
+@media (max-width: 800px) {
+  .ed-side__h .ed-side__l2 { display: inline; }
+  .ed-side__h .ed-fit { white-space: nowrap; }
+}
+/* My path: phase lines are body text, a clear step below the phase name */
+.ed-path__text { font-size: var(--t-body); line-height: 1.55; }
+/* Counts beside On the side items: readable on phones, and not violet (no violet on type) */
+.ed-om__t sup { font-size: max(0.3em, 11px); top: 0.35em; color: var(--ash); }
