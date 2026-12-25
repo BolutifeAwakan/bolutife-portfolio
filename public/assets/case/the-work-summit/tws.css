@@ -98,3 +98,15 @@ body.tws-page::after{display:none}
 .tws .tws-base{position:relative;margin:0 -7.5%;height:clamp(9px,1.15vw,18px);border-radius:0 0 14px 14px / 0 0 12px 12px;background:linear-gradient(#ececee 0,#d4d4d8 35%,#b2b2b8 80%,#8f8f96 100%);box-shadow:0 26px 34px -22px #170a1f73}
 .tws .tws-base::before{content:"";position:absolute;left:50%;top:0;width:15%;height:42%;transform:translateX(-50%);border-radius:0 0 10px 10px;background:linear-gradient(#a6a6ac,#c9c9ce)}
 @media(max-width:760px){.tws .tws-lap{width:84%}.tws .tws-lid{border-radius:9px 9px 0 0}.tws .tws-base{border-radius:0 0 8px 8px / 0 0 7px 7px}.tws .badges .on{aspect-ratio:auto;padding:9vw 8vw}}
+/* Lanyards, flat (2D) like the guide's Badges page: a blue strap with the chevron print, a flat clip,
+   the badge hanging from it. A slow sway from the top. No 3D, no shadows. */
+.tws .lanyards .on{aspect-ratio:50/43;align-items:flex-start;justify-content:space-evenly;padding:0 5%}
+.tws .tws-ly{width:36%;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:tws-sway var(--s,6s) ease-in-out var(--dl,0s) infinite alternate}
+@keyframes tws-sway{from{transform:rotate(-1.3deg)}to{transform:rotate(1.3deg)}}
+.tws .tws-strap{display:block;width:15%;height:auto;aspect-ratio:8/44}
+.tws .tws-clip{display:block;width:23%;aspect-ratio:5/1;background:#c6c5bf;border-radius:3px}
+.tws .tws-stem{display:block;width:2.4%;aspect-ratio:1/3.2;background:#c6c5bf}
+.tws .tws-hook{position:relative;z-index:1;display:block;width:30%;aspect-ratio:9/1;margin-bottom:-1.7%;background:#e9e8e3;border-radius:99px}
+.tws .tws-ly img{width:100%}
+@media(max-width:760px){.tws .tws-ly{width:38%}}
+@media(prefers-reduced-motion:reduce){.tws .tws-ly{animation:none}}
