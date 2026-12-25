@@ -5,8 +5,9 @@
 export default {
   slug: "the-work-summit",
   title: "The Work Summit",
+  titleLines: ["The Work", "Summit"],
   summary: "Work is a verb, so I built a brand that behaves like one.",
-  meta: [["Client", "The Work Summit"], ["Sector", "Events"], ["Project", "Rebrand"], ["Brand launch", "2027"], ["Scope", "Brand Strategy, Creative Direction, Identity, Motion, Event Design, Guidelines"]],
+  meta: [["Client", "The Work Summit"], ["Sector", "Events"], ["Project", "Rebrand"], ["Brand launch", "2027"], ["Scope", "Creative Direction, Identity, Motion, Event Design"]],
   credits: [["Strategy, creative direction, identity and motion", "Bolutife Awakan"], ["Collaborator, name and logo", "Victor Fatanmi"], ["Convener", "Joel Moses Babatunde"], ["Headline typeface", "Boxing, Fontshare"], ["Text typeface", "Funnel Sans, Google Fonts"]],
   next: "lemuwe",
   blocks: [

@@ -151,7 +151,7 @@ Tension.mount($('#maker'));
  if(!still)play(el,step)}
 
 /* guide collage */
-{const el=$('[data-m=guide]');['03','06','15','16','12','23','25','28','26','30','33','31','39','40','43','47','49','51','52','56','59','57','66','64'].forEach((n,i)=>{const m=new Image();m.src=`${A}gp-${n}.webp`;m.width=900;m.height=506;m.alt=`Brand guide page ${+n}`;m.style.setProperty('--i',i);el.append(m)});once(el,()=>el.classList.add('in'))}
+{const el=$('[data-m=guide]');['03','15','16','12','25','26','30','33','31','39','40','43','47','49','51','52','56','59','57','64'].forEach((n,i)=>{const m=new Image();m.src=`${A}gp-${n}.webp`;m.width=900;m.height=506;m.alt=`Brand guide page ${+n}`;m.style.setProperty('--i',i);el.append(m)});once(el,()=>el.classList.add('in'))}
 
 if(!still)$$('[data-s]').forEach(f=>once(f,()=>stair($('img',f))));else $$('[data-s] img').forEach(i=>i.style.clipPath='none');
 $$('[data-r]').forEach(e=>once(e,()=>e.classList.add('in')));
