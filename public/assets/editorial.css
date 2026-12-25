@@ -2506,7 +2506,6 @@ a:hover .ed-ico--down { transform: translateY(2px); }
 :root { --t-section: clamp(64px, 10.5vw, 180px); }
 .ed-fit--left, .ed-side__h .ed-fit, .ed-side__top .ed-side__h .ed-fit { font-size: var(--t-section); }
 /* Thoughts: the hero gets the screen to itself; Notes arrives as you scroll */
-.ed-open:has(.ed-open__h--sign) { padding-bottom: clamp(140px, 18vw, 320px); }
 .ed-sub { font-size: var(--t-h2); line-height: 0.86; }
 /* Ventures cards: the way out is a quiet arrow beside the name, shown on hover (always shown on touch screens) */
 .ed-vc__go { display: inline-block; margin-left: 0.18em; font-size: 0.55em; vertical-align: 0.42em; color: var(--bone); transition: opacity 0.25s, transform 0.25s; }
@@ -2588,3 +2587,12 @@ a:hover .ed-ico--down { transform: translateY(2px); }
   .ed-speak__cta { margin-bottom: 40px; }
 }
 @media (max-width: 800px) { .ed-talks--scroll { grid-auto-columns: 88%; } }
+
+/* Page heroes (Work, Experiments, Ventures, Thoughts, Notes, Say hello) share one height on larger screens:
+   the title has the screen, and the start of what follows just peeks in at the bottom. */
+@media (min-width: 801px) {
+  .ed-open { box-sizing: border-box; min-height: calc(100svh - 120px); }
+  .ed-open { margin-bottom: 0; }
+  .ed-open + * { margin-top: 0 !important; padding-top: 0 !important; }
+  .has-curtain .ed-open--curtain { min-height: 0; }
+}
