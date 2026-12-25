@@ -2605,3 +2605,12 @@ a:hover .ed-ico--down { transform: translateY(2px); }
   .ed-open:has(+ .ed-vstack) { min-height: 100svh; }
   .ed-open:has(.ed-open__h--sign) { min-height: calc(100svh - 72px); }
 }
+/* Phones and tablets: the full header stays on screen while scrolling (name, theme, Menu),
+   on a see-through bar so it reads over any section. No pill. */
+@media (max-width: 1100px) {
+  .ed-head { transition: background-color 0.25s, padding 0.25s; }
+  .ed-head.is-compact { mix-blend-mode: normal; color: var(--bone); padding-top: 12px; padding-bottom: 12px; align-items: center;
+    background: color-mix(in srgb, var(--night) 70%, transparent); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
+  .ed-head.is-compact > .ed-head__brand, .ed-head.is-compact .ed-head__end > .ed-theme { opacity: 1; pointer-events: auto; }
+  .ed-head.is-compact .ed-head__menu { background: none; color: inherit; padding: 0; margin: 0; box-shadow: none; }
+}
