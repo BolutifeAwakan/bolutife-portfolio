@@ -68,3 +68,8 @@
 .tws-js .tws .tri .flip img+img{clip-path:none}
 @media(max-width:760px){.tws .pal .a svg{--h:min(9.4vw,64vw / var(--r))}}
 body.tws-page::after{display:none}
+/* Figma captures: slight rounded corners */
+.tws .fg{border-radius:10px}
+@media(max-width:760px){.tws .fg{border-radius:8px}
+/* Phones: the wide bottles panel goes last so the two-column merch grid has no empty cell */
+.tws .merch .wide{order:1}}

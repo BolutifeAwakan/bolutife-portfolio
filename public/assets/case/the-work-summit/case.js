@@ -129,13 +129,29 @@ Tension.mount($('#maker'));
   i.onpointerdown=e=>{o.d=true;lx=e.clientX;ly=e.clientY;lt=e.timeStamp;i.style.zIndex=++z;i.setPointerCapture(e.pointerId)};
   i.onpointermove=e=>{if(!o.d)return;const dt=Math.max(8,e.timeStamp-lt)/1000,dx=e.clientX-lx,dy=e.clientY-ly;o.x+=dx;o.y+=dy;o.vx=clamp(dx/dt,-700,700);o.vy=clamp(dy/dt,-700,700);lx=e.clientX;ly=e.clientY;lt=e.timeStamp;put(o)};i.onpointerup=i.onpointercancel=()=>o.d=false;return o});
  let BW=0,BH=0,sz=100;const put=o=>o.i.style.transform=`translate(${o.x-sz/2}px,${o.y-sz/2}px) rotate(${o.r}deg)`;
+ /* Each sticker collides with its real outline: the convex hull of its opaque pixels, turned with the sticker.
+    Rounded squares meet corner to corner and circles meet at their rims, and every sticker stops exactly at the edges. */
+ const box=[[-.45,-.45],[.45,-.45],[.45,.45],[-.45,.45]];P.forEach(o=>o.h=box);
+ const shape=o=>{const n=88,c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(o.i,0,0,n,n);let d;try{d=x.getImageData(0,0,n,n).data}catch(e){return}
+  const pts=[];for(let y=0;y<n;y++){let l=-1,r=-1;for(let q=0;q<n;q++)if(d[(y*n+q)*4+3]>110){if(l<0)l=q;r=q}if(l>=0){pts.push([l,y],[r+1,y],[l,y+1],[r+1,y+1])}}if(pts.length<3)return;
+  pts.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),lo=[],hi=[];for(const p of pts){while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}for(let i=pts.length-1;i>=0;i--){const p=pts[i];while(hi.length>1&&cr(hi[hi.length-2],hi[hi.length-1],p)<=0)hi.pop();hi.push(p)}
+  let h=lo.slice(0,-1).concat(hi.slice(0,-1));if(h.length>32){const k=h.length/32;h=Array.from({length:32},(_,i)=>h[Math.round(i*k)%h.length])}o.h=h.map(([u,v])=>[u/n-.5,v/n-.5])};
+ P.forEach(o=>o.i.complete&&o.i.naturalWidth?shape(o):o.i.addEventListener('load',()=>shape(o),{once:true}));
+ const poly=o=>{const a=o.r*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return o.h.map(([u,v])=>[o.x+(u*c-v*s)*sz,o.y+(u*s+v*c)*sz])};
+ const proj=(q,ax,ay)=>{let mn=1e9,mx=-1e9;for(const p of q){const t=p[0]*ax+p[1]*ay;if(t<mn)mn=t;if(t>mx)mx=t}return [mn,mx]};
+ const sat=(a,b)=>{let best=1e9,nx=0,ny=0;for(const q of [a,b])for(let i=0;i<q.length;i++){const p=q[i],r=q[(i+1)%q.length];let ax=p[1]-r[1],ay=r[0]-p[0];const l=Math.hypot(ax,ay);if(!l)continue;ax/=l;ay/=l;const [a0,a1]=proj(a,ax,ay),[b0,b1]=proj(b,ax,ay),ov=Math.min(a1,b1)-Math.max(a0,b0);if(ov<=0)return null;if(ov<best){best=ov;nx=ax;ny=ay}}return [nx,ny,best]};
  const lay=()=>{const w=el.clientWidth,h=el.clientHeight;P.forEach(o=>{o.x=BW?o.x/BW*w:o.x*w;o.y=BH?o.y/BH*h:o.y*h});BW=w;BH=h;sz=P[0].i.offsetWidth||100;P.forEach(put)};lay();new ResizeObserver(lay).observe(el);
- const step=(e,ms)=>{const t=ms/1000,q=sz*.47;P.forEach(o=>{if(o.d)return;const sp=Math.hypot(o.vx,o.vy)||1;const aim=52,f=1+(aim/sp-1)*Math.min(1,t*.9);o.vx*=f;o.vy*=f;o.x+=o.vx*t;o.y+=o.vy*t;o.r+=o.w*t;if(o.x<q&&o.vx<0||o.x>BW-q&&o.vx>0){o.vx*=-1;o.w*=-1}if(o.y<q&&o.vy<0||o.y>BH-q&&o.vy>0){o.vy*=-1;o.w*=-1}o.x=clamp(o.x,q*.9,BW-q*.9);o.y=clamp(o.y,q*.9,BH-q*.9)});
-  for(let a=0;a<P.length;a++)for(let b=a+1;b<P.length;b++){const A=P[a],B=P[b],dx=B.x-A.x,dy=B.y-A.y,d=Math.hypot(dx,dy)||1,m=sz*.98;if(d<m){const nx=dx/d,ny=dy/d,push=(m-d)/2;if(!A.d){A.x-=nx*push;A.y-=ny*push}if(!B.d){B.x+=nx*push;B.y+=ny*push}const v=(A.vx-B.vx)*nx+(A.vy-B.vy)*ny;if(v>0){A.vx-=v*nx;A.vy-=v*ny;B.vx+=v*nx;B.vy+=v*ny}}}P.forEach(put)};
+ const walls=o=>{const q=poly(o);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const p of q){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])}
+  if(x0<0){o.x-=x0;if(o.vx<0){o.vx*=-1;o.w*=-1}}else if(x1>BW){o.x-=x1-BW;if(o.vx>0){o.vx*=-1;o.w*=-1}}if(y0<0){o.y-=y0;if(o.vy<0){o.vy*=-1;o.w*=-1}}else if(y1>BH){o.y-=y1-BH;if(o.vy>0){o.vy*=-1;o.w*=-1}}};
+ const step=(e,ms)=>{const t=ms/1000;P.forEach(o=>{if(o.d)return;const sp=Math.hypot(o.vx,o.vy)||1;const aim=52,f=1+(aim/sp-1)*Math.min(1,t*.9);o.vx*=f;o.vy*=f;o.x+=o.vx*t;o.y+=o.vy*t;o.r+=o.w*t});
+  for(let it=0;it<3;it++){const Q=P.map(poly);for(let a=0;a<P.length;a++)for(let b=a+1;b<P.length;b++){const A=P[a],B=P[b];if(Math.hypot(B.x-A.x,B.y-A.y)>sz*1.42)continue;const hit=sat(Q[a],Q[b]);if(!hit)continue;let [nx,ny,ov]=hit;if((B.x-A.x)*nx+(B.y-A.y)*ny<0){nx=-nx;ny=-ny}
+   const ka=A.d?0:B.d?1:.5,kb=B.d?0:A.d?1:.5;A.x-=nx*ov*ka;A.y-=ny*ov*ka;B.x+=nx*ov*kb;B.y+=ny*ov*kb;Q[a]=poly(A);Q[b]=poly(B);
+   const v=(A.vx-B.vx)*nx+(A.vy-B.vy)*ny;if(v>0){A.vx-=v*nx;A.vy-=v*ny;B.vx+=v*nx;B.vy+=v*ny;A.w*=-1;B.w*=-1}}}
+  P.forEach(o=>{if(!o.d)walls(o)});P.forEach(put)};
  if(!still)play(el,step)}
 
 /* guide collage */
-{const el=$('[data-m=guide]');['01','03','06','15','08','16','12','23','25','28','26','30','33','31','39','40','43','47','41','49','51','52','56','54','59','57','66','64'].forEach((n,i)=>{const m=new Image();m.src=`${A}gp-${n}.webp`;m.width=900;m.height=506;m.alt=`Brand guide page ${+n}`;m.style.setProperty('--i',i);el.append(m)});once(el,()=>el.classList.add('in'))}
+{const el=$('[data-m=guide]');['03','06','15','16','12','23','25','28','26','30','33','31','39','40','43','47','49','51','52','56','59','57','66','64'].forEach((n,i)=>{const m=new Image();m.src=`${A}gp-${n}.webp`;m.width=900;m.height=506;m.alt=`Brand guide page ${+n}`;m.style.setProperty('--i',i);el.append(m)});once(el,()=>el.classList.add('in'))}
 
 if(!still)$$('[data-s]').forEach(f=>once(f,()=>stair($('img',f))));else $$('[data-s] img').forEach(i=>i.style.clipPath='none');
 $$('[data-r]').forEach(e=>once(e,()=>e.classList.add('in')));
