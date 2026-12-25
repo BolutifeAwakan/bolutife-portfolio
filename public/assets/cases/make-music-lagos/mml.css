@@ -1,0 +1,26 @@
+/* Make Music Lagos: only what this case study adds. Everything is scoped to .mml.
+   The section heads, text and two-column grid are the site's own (ed-case, ed-gallery). */
+@font-face{font-family:Unbounded;font-weight:900;src:url(fonts/unbounded-900.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Outfit;font-weight:500;src:url(fonts/outfit-500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Outfit;font-weight:600;src:url(fonts/outfit-600.woff2) format("woff2");font-display:swap}
+.mml{--red:#F25A69;--yel:#FCC033;--grn:#89D86A;--blu:#4458DD;--sky:#00ACEF;--org:#F28C38;--nig:#17173B}
+.mml .gal>*{min-width:0;margin:0;position:relative;overflow:hidden}.mml .full{grid-column:1/-1}.mml figure{margin:0}.mml .gal h3,.mml .gal p{margin:0}.mml img,.mml canvas{display:block;width:100%}.mml img{height:auto}
+.mml canvas{height:100%}.mml .sq{aspect-ratio:1}.mml .wide{aspect-ratio:16/9}.mml .two1{aspect-ratio:2/1}.mml .lift{aspect-ratio:4/3}.mml .four>img{height:100%;object-fit:cover}.mml .fit>img,.mml .fill{width:100%;height:100%;object-fit:cover}
+.mml .gr:after{content:"";position:absolute;inset:0;background:url(img/grain.webp) 0 0/420px;mix-blend-mode:overlay;pointer-events:none}
+.mml .four{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.mml .three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mml .pair{display:flex;gap:12px}.mml .pair figure{min-width:0}
+/* one bean */
+.mml .beans{background:var(--blu);color:#fff;padding:clamp(28px,4.6vw,80px)}.mml .beans h3{font:900 clamp(26px,4vw,68px)/1.05 Unbounded;letter-spacing:-.015em}.mml .beans .lead{font:500 clamp(17px,1.4vw,22px)/1.42 Outfit;text-align:left;max-width:34em;margin-top:.9em}.mml .bn{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,4.4vw,76px);margin-top:clamp(36px,5vw,84px)}.mml .beans svg{display:block;width:100%}.mml .beans p{font:600 clamp(16px,1.25vw,20px)/1.2 Outfit;text-align:center;margin-top:.7em}
+.mml .name{position:absolute;left:0;right:0;bottom:5%;text-align:center;font:900 clamp(19px,2.3vw,40px)/1 Unbounded;color:#fff;transition:color .3s}
+/* colours */
+.mml .cols{display:flex;height:min(62vh,640px)}.mml .cols div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(14px,1.5vw,26px);font:500 clamp(14px,1.05vw,17px)/1.4 Outfit;transition:flex .5s cubic-bezier(.2,.8,.2,1)}.mml .cols div:hover{flex:1.6}.mml .cols b{font:900 clamp(14px,1.3vw,23px)/1.15 Unbounded}
+/* flat against grain */
+.mml .tex{height:min(74vh,800px);touch-action:pan-y;background:var(--blu)}.mml .tex .r{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,50%))}.mml .tex .ln{position:absolute;inset:0 auto 0 var(--x,50%);width:4px;margin-left:-2px;background:#fff}.mml .tex b{position:absolute;bottom:clamp(20px,3vw,48px);font:900 clamp(19px,2.3vw,40px) Unbounded;color:#fff}.mml .tex input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}.mml .tex:focus-within .ln{outline:3px solid var(--nig)}
+/* sound */
+.mml .snd{height:min(100svh,900px);min-height:560px;cursor:pointer;color:#fff}.mml .snd canvas{position:absolute;inset:0}
+.mml .play{position:absolute;left:clamp(20px,3vw,48px);top:clamp(20px,3vw,44px);background:#fff;color:var(--nig);border:0;font:900 clamp(15px,1.15vw,20px) Unbounded;padding:1.05em 1.35em;cursor:pointer}.mml .play:focus-visible{outline:4px solid var(--nig);outline-offset:3px}
+/* crew tags hang from flat lanyards */
+.mml .hang{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,4.4vw,80px);background:var(--sky);padding:0 clamp(16px,11vw,190px) clamp(40px,6vw,100px)}.mml .hang div{position:relative;padding-top:clamp(64px,11vw,190px)}.mml .hang div:before{content:"";position:absolute;top:0;left:50%;width:12%;margin-left:-6%;height:clamp(68px,11.6vw,200px);background:var(--c)}
+.mml .hang:after{z-index:1}.mml .hang img{position:relative;z-index:2}
+.mml .note{color:var(--ash)}
+@media(max-width:800px){.mml .pair{flex-direction:column}.mml .pair figure{flex:none!important}.mml .bn{grid-template-columns:1fr 1fr}.mml .four{grid-template-columns:1fr 1fr;gap:8px}.mml .three{gap:8px}.mml .three.st{grid-template-columns:1fr}.mml .cols{height:auto;flex-direction:column}.mml .cols div{min-height:92px}.mml .wide.tall,.mml .two1{aspect-ratio:1}}
