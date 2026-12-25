@@ -1,6 +1,6 @@
 // Make Music Lagos: the story of the case study, in order.
 // The page around it (header, title, meta, cover, intro, next project) is the site's own.
-// Text: "The Inspiration", "The System" and "Going Live" come from Sanity when a section with
+// Text: "The System" and "Going Live" come from Sanity when a section with
 // the same heading exists there; the text here is the fallback. Everything else is edited here.
 // Gallery markup: two columns, .full spans both. A canvas with data-s plays that scene from motion.js.
 
@@ -18,9 +18,8 @@ export const wrap = "mml";
 export const sections = [
   {
     heading: "The Inspiration",
-    fromSanity: true,
     body: [
-      "When I got the brief, I was stuck for months. I researched, sketched, pushed directions that felt close but none of the earliest iterations felt right. The people loved the previous year's identity but that put a lot of pressure on me. Then just as I decided to destress, I found magic. One evening I was on a bus with a woman sitting nearby who was wearing an outfit with some patterns, and shapes that immediately spoke to me, the kinds of shapes you rarely see in a fabric. I took a picture and when I got home I started extracting the shapes and exploring the possibility of building a typeface from them. That eventually became the display typography for the entire brand system that year.",
+      "When I got the brief, I was stuck for months. I researched, sketched, pushed directions that felt close but none of the earliest iterations felt right. The people loved the previous year's identity but that put a lot of pressure on me. Then just as I decided to destress, I found magic. One evening I was on a bus with a woman sitting nearby who was wearing an outfit with some patterns, and shapes that immediately spoke to me, the kinds of shapes you rarely see in a fabric. I took a picture and when I got home I started extracting the shapes and exploring the possibility of building a typeface from them. Look at the shape long enough and it is a bean. In Yoruba, beans are ẹ̀wà, so I called the font Ewa Display. One rounded form and one split make every letter in it, and it became the display typography for the entire brand system that year.",
     ],
     gallery: `
       <div class="full pair">
@@ -30,14 +29,6 @@ export const sections = [
       <figure class="sq fit"><img src="${A}/img/ewa.webp" width="1200" height="1200" alt="The letters E, W and A with a bean, in four coloured tiles" loading="lazy"></figure>
       <div class="sq">
       <canvas data-s="seed" role="img" aria-label="One bean changing into each letter of the name"></canvas><span class="name">Ewa Display</span></div>
-    `,
-  },
-  {
-    heading: "Ewa Display",
-    body: [
-      "Look at the shape long enough and it is a bean. In Yoruba, beans are ẹ̀wà, so that is the name of the font. One rounded form and one split make every letter in it.",
-    ],
-    gallery: `
       <div class="full wide tall gr">
       <canvas data-s="lockup" role="img" aria-label="The tile logo building itself letter by letter"></canvas></div>
     `,
