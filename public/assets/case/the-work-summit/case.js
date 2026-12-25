@@ -119,9 +119,7 @@ Tension.mount($('#maker'));
  fit(cv,(w,h)=>{CW=w;CH=h;D=w/cv.clientWidth;at(last??(still?4200:0))});if(!still)play(el,at)}
 
 /* access badges: solid cards with square corners, turning on their lanyards */
-{const el=$('[data-m=lany]');const card=(k,c,a)=>`<div class="bd3" style="--c:${c}"><div class="sh"></div><div class="cd"><img src="${A}bf-${k}.webp" alt="${a} access badge"><div class="bk"><img src="${A}logo.svg" alt=""></div><i class="e l"></i><i class="e r"></i><i class="e b"></i><i class="slot"></i></div><img class="st" src="${A}strap.webp" alt=""></div>`;
- el.innerHTML=`<div style="background:${C.Lilac}">${card('speaker','#F5B800','Speaker')}${card('access','#D7322A','All access')}</div><div style="background:${C.Orange}">${card('crew','#ECE3D4','Crew')}${card('host','#2742B0','Host')}</div>`;
- const b=$$('.bd3',el);const at=e=>b.forEach((m,k)=>{const t=e/1000+k*1.9;m.style.transform=`rotate(${Math.sin(t*1.1)*2.6}deg)`;$('.cd',m).style.transform=`rotateX(${Math.sin(t*.9+1)*5}deg) rotateY(${Math.sin(t*.8)*38}deg)`;$('.sh',m).style.transform=`translate(${14-Math.sin(t*.8)*16}px,20px) scaleX(${.72+.28*Math.cos(Math.sin(t*.8)*.66)})`});still?at(300):play(el,at)}
+/* access badges: shown flat in the markup (no 3D lanyards) */
 
 /* stickers float around, bump into each other and turn. Pick one up and throw it */
 {const el=$('[data-m=stick]');let z=1;const N=['gist','softlife','email','coffee','clocked','makeit','nice','working','lagos','jollof','sorted','nepa'];

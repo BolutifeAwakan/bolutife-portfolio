@@ -87,3 +87,14 @@ body.tws-page::after{display:none}
 /* Stickers a little smaller, same motion */
 .tws .stick img{width:clamp(96px,12vw,196px)}
 @media(max-width:760px){.tws .tws-kv{flex-wrap:wrap;justify-content:center;padding:8vw 6vw;gap:6vw}.tws .tws-win{flex-basis:100%;border-radius:8px}.tws .tws-post{flex-basis:56%;width:56%}.tws .stick img{width:80px}}
+/* Access badges, flat: no lanyards, no 3D, no shadows */
+.tws .badges .on{aspect-ratio:1;align-items:center;justify-content:center;gap:6%;padding:0 9%}.tws .badges img{width:43%;min-width:0;flex:0 1 43%}
+/* Slingshot key visual on a laptop, centred */
+.tws .tws-kv{justify-content:center;align-items:center;padding:6vw 0 7vw}
+.tws .tws-lap{width:min(60%,1080px);margin:0}
+.tws .tws-lid{position:relative;background:#0d0d0f;border-radius:16px 16px 0 0;padding:2.4% 2.4% 3.2%;box-shadow:inset 0 0 0 1.5px #2c2c31}
+.tws .tws-lid::before{content:"";position:absolute;left:50%;top:1.1%;width:.55%;aspect-ratio:1;border-radius:50%;background:#26262b;transform:translateX(-50%)}
+.tws .tws-lid img{width:100%;border-radius:2px}
+.tws .tws-base{position:relative;margin:0 -7.5%;height:clamp(9px,1.15vw,18px);border-radius:0 0 14px 14px / 0 0 12px 12px;background:linear-gradient(#ececee 0,#d4d4d8 35%,#b2b2b8 80%,#8f8f96 100%);box-shadow:0 26px 34px -22px #170a1f73}
+.tws .tws-base::before{content:"";position:absolute;left:50%;top:0;width:15%;height:42%;transform:translateX(-50%);border-radius:0 0 10px 10px;background:linear-gradient(#a6a6ac,#c9c9ce)}
+@media(max-width:760px){.tws .tws-lap{width:84%}.tws .tws-lid{border-radius:9px 9px 0 0}.tws .tws-base{border-radius:0 0 8px 8px / 0 0 7px 7px}.tws .badges .on{aspect-ratio:auto;padding:9vw 8vw}}
