@@ -33,7 +33,7 @@
 
   // Display lines that fill their container exactly
   const fitAll = () =>
-    document.querySelectorAll(".ed-fit:not(.ed-fit--left):not(.ed-fit--h1)").forEach((el) => {
+    document.querySelectorAll(".ed-fit:not(.ed-fit--left)").forEach((el) => {
       const inner = el.firstElementChild;
       if (!inner) return;
       el.classList.remove("is-fitted");
@@ -581,9 +581,22 @@
         return; // the provider's form handles the rest
       }
       e.preventDefault();
-      const subject = source === "signature" ? "Tell me when Signature is available" : "Add me to your email list";
-      location.href = `mailto:${f.dataset.mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Please add ${email} (from ${source}).`)}`;
-      if (done) done.textContent = "Your email app should open with the request filled in. Send it and you're on the list.";
+      const viaEmail = () => {
+        const subject = source === "signature" ? "Tell me when Signature is available" : "Add me to your email list";
+        location.href = `mailto:${f.dataset.mailto}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Please add ${email} (from ${source}).`)}`;
+        if (done) done.textContent = "Your email app should open with the request filled in. Send it and you're on the list.";
+      };
+      if (!f.dataset.api) return viaEmail();
+      const btn = f.querySelector('button[type="submit"]');
+      if (btn) btn.disabled = true;
+      fetch(f.dataset.api, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, source, page: location.pathname, company: (f.querySelector('[name="company"]') || {}).value || "" }) })
+        .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+        .then((d) => {
+          if (d && d.stored) { if (done) done.textContent = "You're on the list. Thank you."; f.querySelector('input[type="email"]').value = ""; }
+          else viaEmail();
+        })
+        .catch((status) => { if (status === 422) { if (done) done.textContent = "That email doesn't look right. Check it and try again."; } else viaEmail(); })
+        .finally(() => { if (btn) btn.disabled = false; });
     });
   });
 

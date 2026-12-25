@@ -31,11 +31,9 @@ export default {
       url: "",
     },
     career: [
-      { year: "2026", text: "1,500 women trained for careers in tech through Lilac Africa since 2024" },
       { year: "2024", text: "Led the rebrand of Traction Apps, supporting a $6M raise" },
-      { year: "2024", text: "Brand systems for Terragon and Interswitch, still in use years later" },
-      { year: "2023", text: "Launched the HousePadi brand to over 300 sign-ups in its first week" },
       { year: "2022", text: "Make Music Lagos identity: the first merch run sold out in days and sales rose over 70% on the previous years combined" },
+      { year: "2026", text: "1,500 women trained for careers in tech through Lilac Africa since 2024" },
       { year: "2022", text: "Make Music Lagos identity recognised by the UK World Music Day board" },
       { year: "Since 2022", text: "Mentored designers in 15 countries" },
     ],

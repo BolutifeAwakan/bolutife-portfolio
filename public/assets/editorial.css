@@ -2438,17 +2438,15 @@ a:hover > .ed-ico--out, a:hover .ed-stack__go .ed-ico--out, a:hover .ed-row__go 
 
 /* ================= Type scale: one system for the whole site =================
    Display  fitted to the page width: the name on the home page, and "Say hello"
-   H1       page titles (Work, Experiments, Ventures, Thoughts, Notes, About, a project's name)
+   Hero     page titles fill the page width (Work, Experiments, Ventures, Thoughts, Notes, About, Say hello)
    H2       section headings, the next project or note, a note's title
    H3       titles under a picture (ventures, books, talks, notes heading, email sign-up)
    H4       titles in lists (rows, roles, path phases, case and note subheads)
    Lead / Body / Small / Meta for running text and labels. */
 :root { --t-h1: clamp(64px, 18.5vw, 400px); }
-.ed-fit--h1 { font-size: var(--t-h1); white-space: nowrap; }
 .ed-work { padding-top: var(--sec); }
 .ed-work .ed-split { margin-bottom: var(--block); }
 .ed-side__h .ed-fit, .ed-side__top .ed-side__h .ed-fit { font-size: var(--t-h2); line-height: 0.84; }
-.ed-case__t { font-size: var(--t-h1); text-wrap: balance; }
 .ed-article__t { font-size: var(--t-h2); }
 .ed-next__t, .ed-next__t--note { font: 800 var(--t-h2)/0.86 var(--display); font-stretch: 62%; text-transform: uppercase; letter-spacing: -0.01em; }
 .ed-path__when { font-size: var(--t-h4); }
@@ -2480,7 +2478,7 @@ a:hover > .ed-ico--out, a:hover .ed-stack__go .ed-ico--out, a:hover .ed-row__go 
 /* Type scale audit, pass 2: every remaining size snapped to a level.
    Statement  the big sentence (home intro, What I believe)
    Intro      the sentence that opens a page (home hero line, About lead, a project's intro) */
-:root { --t-statement: min(clamp(30px, 4.6vw, 80px), 6.6svh); --t-intro: clamp(22px, 2.3vw, 36px); }
+:root { --t-statement: min(clamp(30px, 4.6vw, 80px), 6.6svh); --t-intro: clamp(26px, 2.9vw, 44px); }
 .ed-quote-big blockquote p { font-size: var(--t-statement); }
 .ed-hero__head, .ed-case__intro p, .ed-story__lead { font-size: var(--t-intro); }
 .ed-om__t, .ed-side--duo .ed-om__t { font-size: var(--t-h3); }
@@ -2507,3 +2505,22 @@ a:hover .ed-ico--down { transform: translateY(2px); }
    the project or venture names inside it. Scale: Display > H1 page title > Section > H2 > H3 > H4. */
 :root { --t-section: clamp(64px, 10.5vw, 180px); }
 .ed-fit--left, .ed-side__h .ed-fit, .ed-side__top .ed-side__h .ed-fit { font-size: var(--t-section); }
+/* Thoughts: the hero gets the screen to itself; Notes arrives as you scroll */
+.ed-open:has(.ed-open__h--sign) { padding-bottom: clamp(140px, 18vw, 320px); }
+.ed-sub { font-size: var(--t-h2); line-height: 0.86; }
+/* Ventures cards: the way out is a quiet arrow beside the name, shown on hover (always shown on touch screens) */
+.ed-vc__go { display: inline-block; margin-left: 0.18em; font-size: 0.55em; vertical-align: 0.42em; color: var(--bone); transition: opacity 0.25s, transform 0.25s; }
+.ed-vc__go .ed-ico { width: 0.9em; height: 0.9em; margin: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .ed-vc__go { opacity: 0; transform: translate(-4px, 4px); }
+  .ed-vc__a:hover .ed-vc__go, .ed-vc__a:focus-visible .ed-vc__go { opacity: 1; transform: none; }
+}
+/* One call-to-action link everywhere (View project, See talks, Get the book, press downloads):
+   label and arrow over a full underline. No short stub of a line that grows on hover. */
+.ed-stack__go { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 5px; }
+.ed-stack__a:hover .ed-stack__go, .ed-stack__a:focus-visible .ed-stack__go,
+.ed-vc__a:hover .ed-card__go, .ed-grid a:hover .ed-card__go, .ed-press__dl a:hover { background-size: 100% 2px; }
+/* Press kit: a little more gutter between the bio and the headshots */
+.ed-press__grid { column-gap: clamp(56px, 5vw, 88px); }
+/* Back links always sit above the big title beneath them, so they can be clicked */
+.ed-label:has(.ed-back), .ed-back { position: relative; z-index: 3; }

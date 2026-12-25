@@ -13,6 +13,7 @@ export default {
     order: -2,
     tags: ["Creativity", "Purpose"],
     title: "Creativity with Purpose",
+    photo: "bts-set",
     summary: "Creativity without intent is noise. Purpose is what turns it into work that helps.",
     intro: "You can be wildly creative and still be chaotic. The work I care about starts with intent: a clear, positive reason for the idea to exist.",
     sections: [
@@ -58,6 +59,7 @@ If you can answer that, the creativity will take care of itself.`,
     order: -1,
     tags: ["Leadership", "Strategy"],
     title: "Strategy Meets Tuesday",
+    photo: "udc-keynote",
     summary: "Big reforms only count when people can feel them in their everyday lives.",
     intro: "Leaders love the macro: the strategy, the system, the reform. The real test is whether any of it reaches the micro, the ordinary Tuesday of the people it is meant to serve.",
     sections: [
