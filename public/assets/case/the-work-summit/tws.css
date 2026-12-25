@@ -73,3 +73,6 @@ body.tws-page::after{display:none}
 @media(max-width:760px){.tws .fg{border-radius:8px}
 /* Phones: the wide bottles panel goes last so the two-column merch grid has no empty cell */
 .tws .merch .wide{order:1}}
+/* Figma controls a little smaller */
+.tws .fg{width:29%}
+@media(max-width:760px){.tws .fg{left:auto;width:78%}}

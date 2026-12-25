@@ -2614,3 +2614,8 @@ a:hover .ed-ico--down { transform: translateY(2px); }
   .ed-head.is-compact > .ed-head__brand, .ed-head.is-compact .ed-head__end > .ed-theme { opacity: 1; pointer-events: auto; }
   .ed-head.is-compact .ed-head__menu { background: none; color: inherit; padding: 0; margin: 0; box-shadow: none; }
 }
+/* Case studies: the summary, the intro and the section text all start on one line,
+   the start of the section-text column (the same 1fr / 1.4fr split with a 24px gap). */
+@media (min-width: 801px) {
+  .ed-case__s, .ed-case__intro p { margin-left: calc((100% - 24px) / 2.4 + 24px); }
+}
