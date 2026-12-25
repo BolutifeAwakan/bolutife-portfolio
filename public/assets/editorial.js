@@ -752,6 +752,32 @@
       let b = 0;
       at.forEach((w, i) => { if (w < n) b = Number(chips[i].dataset.beat); });
       show(b);
+      // Once the last picture has had its moment and the second paragraph is being read, the picture
+      // folds back into its chip in the sentence and the section becomes text only.
+      setTextOnly(n > textAt);
+    };
+    const paras = [...story.querySelectorAll(".ed-intro__p")];
+    const firstOf2 = paras[1] && paras[1].querySelector(".ed-w");
+    // The last picture holds while the start of the second paragraph lights, then folds away.
+    const p2 = paras[1] ? [...paras[1].querySelectorAll(".ed-w")] : [];
+    const textAt = firstOf2 ? Number(firstOf2.dataset.w) + Math.round(p2.length * 0.45) : Infinity;
+    const stage = story.querySelector(".ed-intro__stage");
+    const text = story.querySelector(".ed-intro__text");
+    let textOnly = false;
+    const setTextOnly = (on) => {
+      if (on === textOnly || !stage || !text) return;
+      textOnly = on;
+      if (on) {
+        const chip = chips.find((c) => c.classList.contains("is-on")) || chips[chips.length - 1];
+        const s = stage.getBoundingClientRect(), c = chip.getBoundingClientRect();
+        stage.style.setProperty("--fx", `${c.left - s.left}px`);
+        stage.style.setProperty("--fy", `${c.top - s.top}px`);
+        stage.style.setProperty("--fs", (c.width / Math.max(1, s.width)).toFixed(4));
+        stage.style.setProperty("--fsy", (c.height / Math.max(1, s.height)).toFixed(4));
+        const tr = text.getBoundingClientRect();
+        text.style.setProperty("--cx", `${Math.round((innerWidth - tr.width) / 2 - tr.left)}px`);
+      }
+      story.classList.toggle("is-textonly", on);
     };
     const req = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
     addEventListener("scroll", req, { passive: true });
