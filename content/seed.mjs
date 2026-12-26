@@ -197,7 +197,7 @@ export default {
       title: "HousePadi",
       summary: "Turning property management from a paper-heavy chore into a brand that feels as easy.",
       thumbnail: m("fbJ7uwHJGTOBe764zdIdrL2RRs.png"),
-      featured: true,
+      featured: false,
       client: "Oyindamola Bakare",
       services: "Startup",
       year: "2023",

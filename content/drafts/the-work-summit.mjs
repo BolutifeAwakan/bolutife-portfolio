@@ -1,9 +1,18 @@
 // The Work Summit case study, v3 handoff (hidden draft).
-// Copy is verbatim from the handoff's index.html. Not listed anywhere: no Work, home, next-project or sitemap link.
+// Copy is verbatim from the handoff's index.html. Listed like any project while `public` is true.
 // The moving sections are raw markup for /assets/case/the-work-summit/case.js; text sections use the site's own ed-case markup.
 
 export default {
   slug: "the-work-summit",
+  // public: listed on Work and the home page (featured), in the sitemap and indexed.
+  // Set to false to hide it again (noindex, unlinked, reachable only by its address).
+  public: true,
+  project: {
+    services: "Events",
+    year: "2026",
+    featured: true,
+    thumbnail: { url: "/assets/case/the-work-summit/assets/kv-wide.webp", w: 2400, h: 1350, alt: "The Work Summit key visual" },
+  },
   title: "The Work Summit",
   titleLines: ["The Work", "Summit"],
   summary: "Work is a verb, so I built a brand that behaves like one.",
