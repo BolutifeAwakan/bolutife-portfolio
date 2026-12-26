@@ -7,7 +7,7 @@
 // value and falls back to this file.
 
 export default {
-  headline: "I build brands, lead creative teams, and help businesses get more from design.",
+  headline: "I build brands, lead creative teams, and help businesses get more value from design.",
   supporting:
     "I've spent over a decade working across design, creative direction, and business. These days, I'm also building initiatives, developing people, and sharing what I learn along the way.",
   identity: ["Designer", "Design Leader", "Founder"],
