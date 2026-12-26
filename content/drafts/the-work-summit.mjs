@@ -11,7 +11,9 @@ export default {
     services: "Events",
     year: "2026",
     featured: true,
-    thumbnail: { url: "/assets/case/the-work-summit/assets/kv-wide.webp", w: 2400, h: 1350, alt: "The Work Summit key visual" },
+    thumbnail: { url: "/assets/case/the-work-summit/assets/cover.svg", w: 3000, h: 2000, alt: "The Work Summit logo on the tension grid" },
+    // Phones show the cover in portrait: the same rest pose of the logo film, drawn at 2:3.
+    thumbnailPortrait: "/assets/case/the-work-summit/assets/cover-portrait.webp",
   },
   title: "The Work Summit",
   titleLines: ["The Work", "Summit"],
