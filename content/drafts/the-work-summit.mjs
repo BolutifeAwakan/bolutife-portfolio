@@ -7,6 +7,8 @@ export default {
   // public: listed on Work and the home page (featured), in the sitemap and indexed.
   // Set to false to hide it again (noindex, unlinked, reachable only by its address).
   public: true,
+  // Link preview picture (1200x630): the cover, cropped around the logo.
+  og: { url: "/assets/og/the-work-summit.jpg", w: 1200, h: 630, alt: "The Work Summit logo on the tension grid" },
   project: {
     services: "Events",
     year: "2026",
